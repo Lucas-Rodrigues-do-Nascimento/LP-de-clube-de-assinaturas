@@ -1,0 +1,1012 @@
+/* ╔════════════════════════════════════════════════════════════════════════════╗ */
+/* ║                    SEÇÃO DE PREÇOS - PRICING SECTION                       ║ */
+/* ║  Esta seção contém a estrutura de cartões de preços com animações e        ║ */
+/* ║  efeitos visuais. Utiliza SCSS (Sass) com seletores aninhados.            ║ */
+/* ╚════════════════════════════════════════════════════════════════════════════╝ */
+
+.prices {
+  /* ┌─ BACKGROUND E POSICIONAMENTO ─────────────────────────────────────────┐ */
+  /* │ Define a imagem de fundo da seção de preços                            │ */
+  /* │ <url()>: caminho relativo para a imagem                                │ */
+  /* │ <no-repeat>: a imagem não se repete                                    │ */
+  /* │ <center>: centraliza a imagem                                          │ */
+  /* │ <cover>: a imagem cobre todo o espaço disponível                       │ */
+  background: url(../images/pricing-background.png) no-repeat center/cover;
+
+  /* ┌─ POSICIONAMENTO RELATIVO ─────────────────────────────────────────────┐ */
+  /* │ <position: relative> permite que elementos filhos com                  │ */
+  /* │ <position: absolute> se posicionem em relação a este elemento pai      │ */
+  /* │ Sem isso, elementos filhos se posicionariam em relação ao viewport     │ */
+  position: relative;
+
+  /* ╔════════════════════════════════════════════════════════════════════════╗ */
+  /* ║              PSEUDO-ELEMENTO ::BEFORE (DECORATIVO)                     ║ */
+  /* ║  Cria um elemento visual sem adicionar HTML. Usado para efeitos        ║ */
+  /* ║  decorativos como fundos desfocados, sombras, etc.                    ║ */
+  /* ║  <&::before> = seletor SCSS para pseudo-elemento                       ║ */
+  /* ╚════════════════════════════════════════════════════════════════════════╝ */
+  &::before {
+    /* ┌─ OBRIGATÓRIO PARA PSEUDO-ELEMENTOS ───────────────────────────────┐ */
+    /* │ <content: ""> é OBRIGATÓRIO para criar um pseudo-elemento          │ */
+    /* │ Mesmo que vazio (""), sem ele o pseudo-elemento não aparece        │ */
+    /* │ Pode conter texto, imagens ou símbolos                             │ */
+    content: "";
+
+    /* ┌─ POSICIONAMENTO ABSOLUTO ─────────────────────────────────────────┐ */
+    /* │ <position: absolute> posiciona o elemento em relação ao pai        │ */
+    /* │ (que tem <position: relative>)                                     │ */
+    /* │ Sai do fluxo normal do documento                                   │ */
+    position: absolute;
+
+    /* ┌─ DIMENSÕES ───────────────────────────────────────────────────────┐ */
+    /* │ <width: 80%> = 80% da largura do elemento pai                      │ */
+    /* │ <height: 80%> = 80% da altura do elemento pai                      │ */
+    /* │ Percentuais são relativos ao pai                                   │ */
+    width: 80%;
+    height: 80%;
+
+    /* ┌─ POSICIONAMENTO NO ESPAÇO ────────────────────────────────────────┐ */
+    /* │ <left: 8rem> = distância de 8rem (128px) da borda esquerda         │ */
+    /* │ <rem> = unidade relativa (1rem = tamanho da fonte raiz)            │ */
+    /* │ Nota: <top> não foi definido, então usa o valor padrão (auto)     │ */
+    left: 8rem;
+
+    /* ┌─ BORDAS ARREDONDADAS ─────────────────────────────────────────────┐ */
+    /* │ <border-radius: 5rem> cria um formato arredondado                  │ */
+    /* │ Quanto maior o valor, mais arredondado fica                        │ */
+    /* │ Valores: 0 (quadrado) até infinito (círculo)                       │ */
+    border-radius: 5rem;
+
+    /* ┌─ COR DE FUNDO ────────────────────────────────────────────────────┐ */
+    /* │ <var(--shape-base)> é uma variável CSS definida em outro arquivo  │ */
+    /* │ Variáveis CSS começam com <--> e são reutilizáveis                │ */
+    /* │ Facilita manutenção e mudanças de tema                             │ */
+    background: var(--shape-base);
+
+    /* ┌─ ORDEM DE EMPILHAMENTO (Z-INDEX) ────────────────────────────────┐ */
+    /* │ <z-index: -1> coloca este elemento ATRÁS de outros                │ */
+    /* │ Valores negativos ficam atrás, positivos na frente                │ */
+    /* │ Ordem: -1 (atrás) < 0 (padrão) < 1 (frente)                       │ */
+    z-index: -1;
+
+    /* ┌─ EFEITO DE DESFOQUE ──────────────────────────────────────────────┐ */
+    /* │ <filter: blur(200px)> aplica um desfoque gaussiano                │ */
+    /* │ <200px> é a intensidade do desfoque                               │ */
+    /* │ Quanto maior o valor, mais desfocado fica                         │ */
+    filter: blur(200px);
+  }
+
+  /* ╔════════════════════════════════════════════════════════════════════════╗ */
+  /* ║                    TÍTULO PRINCIPAL (H2)                               ║ */
+  /* ║  Estilo do título "Nossos Planos" ou similar                          ║ */
+  /* ║  <& h2> = seletor SCSS para elemento <h2> dentro de <.prices>         ║ */
+  /* ╚════════════════════════════════════════════════════════════════════════╝ */
+  & h2 {
+    /* ┌─ ORDEM DE EMPILHAMENTO ───────────────────────────────────────────┐ */
+    /* │ <z-index: 1> coloca o título ACIMA do pseudo-elemento <::before>   │ */
+    /* │ Garante que o texto seja visível sobre o fundo desfocado          │ */
+    z-index: 1;
+
+    /* ┌─ ALINHAMENTO DO TEXTO ────────────────────────────────────────────┐ */
+    /* │ <text-align: center> centraliza o texto horizontalmente            │ */
+    /* │ Valores: left, center, right, justify                              │ */
+    text-align: center;
+
+    /* ┌─ MARGENS AUTOMÁTICAS ─────────────────────────────────────────────┐ */
+    /* │ <margin-inline: auto> centraliza o elemento horizontalmente        │ */
+    /* │ <margin-inline> = <margin-left> + <margin-right>                  │ */
+    /* │ auto distribui o espaço igualmente dos dois lados                 │ */
+    margin-inline: auto;
+
+    /* ┌─ FONTE ───────────────────────────────────────────────────────────┐ */
+    /* │ <font: var(--title-sm)> aplica uma fonte predefinida              │ */
+    /* │ Inclui tamanho, peso, família, etc.                               │ */
+    font: var(--title-sm);
+
+    /* ┌─ ESPAÇAMENTO INFERIOR ────────────────────────────────────────────┐ */
+    /* │ <margin-bottom: 4rem> cria espaço de 4rem (64px) abaixo do título │ */
+    /* │ Separa o título dos cartões de preço                              │ */
+    margin-bottom: 4rem;
+  }
+
+  /* ╔════════════════════════════════════════════════════════════════════════╗ */
+  /* ║              CONTAINER DOS CARTÕES (.cards)                            ║ */
+  /* ║  Este é o elemento pai que contém os 3 cartões de preço                ║ */
+  /* ║  Usa Flexbox para organizar os cartões em linha                        ║ */
+  /* ║  <& .cards> = seletor SCSS para classe <.cards> dentro de <.prices>    ║ */
+  /* ╚════════════════════════════════════════════════════════════════════════╝ */
+  & .cards {
+    /* ┌─ ORDEM DE EMPILHAMENTO ───────────────────────────────────────────┐ */
+    /* │ <z-index: 1> coloca os cartões acima do pseudo-elemento <::before> │ */
+    z-index: 1;
+
+    /* ┌─ CENTRALIZAÇÃO HORIZONTAL ────────────────────────────────────────┐ */
+    /* │ <margin-inline: auto> centraliza o container dos cartões           │ */
+    margin-inline: auto;
+
+    /* ┌─ ESPAÇAMENTO INTERNO (PADDING) ───────────────────────────────────┐ */
+    /* │ <padding-block: 5rem 8rem> define espaçamento vertical             │ */
+    /* │ - 5rem (80px) no topo                                              │ */
+    /* │ - 8rem (128px) na base                                             │ */
+    /* │ <padding-block> = <padding-top> + <padding-bottom>                │ */
+    padding-block: 5rem 8rem;
+
+    /* ┌─ ALINHAMENTO FLEXBOX ─────────────────────────────────────────────┐ */
+    /* │ <justify-content: center> centraliza os itens no eixo principal    │ */
+    /* │ (horizontalmente, pois <flex-direction> é row)                     │ */
+    justify-content: center;
+
+    /* ┌─ OVERFLOW (TRANSBORDAMENTO) ──────────────────────────────────────┐ */
+    /* │ <overflow: hidden> esconde qualquer conteúdo que ultrapasse        │ */
+    /* │ os limites do container                                            │ */
+    /* │ Importante para as animações dos cartões 1 e 3                     │ */
+    overflow: hidden;
+
+    /* ┌─ DIREÇÃO DO FLEXBOX ──────────────────────────────────────────────┐ */
+    /* │ <flex-direction: row> alinha os itens em linha (esquerda → direita)│ */
+    /* │ Valores: row (padrão), column, row-reverse, column-reverse        │ */
+    flex-direction: row;
+
+    /* ╔════════════════════════════════════════════════════════════════════╗ */
+    /* ║              IMAGENS DE ESTRELA (DECORATIVAS)                      ║ */
+    /* ║  Seletores de atributo para imagens com "star" no nome             ║ */
+    /* ║  <img[src*="star"]> = seletor de atributo                          ║ */
+    /* ╚════════════════════════════════════════════════════════════════════╝ */
+    & img[src*="star"] {
+      /* ┌─ SELETOR DE ATRIBUTO ─────────────────────────────────────────┐ */
+      /* │ <[src*="star"]> seleciona elementos cujo src CONTÉM "star"     │ */
+      /* │ Exemplos: star.png, star-icon.svg, my-star.jpg                │ */
+      /* │ Operadores: *= (contém), ^= (começa com), $= (termina com)    │ */
+
+      /* ┌─ PROPORÇÃO DE ASPECTO ────────────────────────────────────────┐ */
+      /* │ <aspect-ratio: 1> mantém a proporção quadrada (1:1)            │ */
+      /* │ Valores: 1 (quadrado), 16/9 (widescreen), 9/16 (portrait)     │ */
+      aspect-ratio: 1;
+
+      /* ┌─ LARGURA ─────────────────────────────────────────────────────┐ */
+      /* │ <width: 1.5rem> define a largura em rem (relative em)          │ */
+      /* │ <rem> = unidade relativa (1rem = tamanho da fonte raiz)        │ */
+      /* │ 1.5rem = 24px (em navegadores padrão)                         │ */
+      width: 1.5rem;
+
+      /* ┌─ TRANSIÇÃO SUAVE ────────────────────────────────────────────┐ */
+      /* │ <transition: rotate 500ms> define uma animação suave           │ */
+      /* │ - rotate: propriedade que será animada                         │ */
+      /* │ - 500ms: duração de 500 milissegundos (0.5 segundos)          │ */
+      /* │ Sem transition, a mudança seria instantânea                    │ */
+      transition: rotate 500ms;
+    }
+
+    /* ┌─ SEGUNDA IMAGEM DE ESTRELA ───────────────────────────────────────┐ */
+    /* │ Seletor adjacente: <img+img[src*="star"]>                         │ */
+    /* │ Seleciona a SEGUNDA imagem de estrela (img que vem após outra img)│ */
+    & img+img[src*="star"] {
+      /* ┌─ LARGURA REDUZIDA ────────────────────────────────────────────┐ */
+      /* │ <width: .875rem> = 14px (menor que a primeira estrela)         │ */
+      /* │ Cria um efeito visual de tamanhos diferentes                   │ */
+      width: .875rem;
+    }
+
+    /* ╔════════════════════════════════════════════════════════════════════╗ */
+    /* ║                    CARTÃO DE PREÇO (.card)                         ║ */
+    /* ║  Elemento que contém as informações de cada plano                  ║ */
+    /* ║  Existem 3 cartões: Mensal, Semestral (destaque), Anual            ║ */
+    /* ║  <& .card> = seletor SCSS para classe <.card> dentro de <.cards>   ║ */
+    /* ╚════════════════════════════════════════════════════════════════════╝ */
+    & .card {
+      /* ┌─ DIMENSÕES FIXAS ────────────────────────────────────────────┐ */
+      /* │ <width: 18rem> = 288px (largura fixa)                          │ */
+      /* │ <height: 26rem> = 416px (altura fixa)                          │ */
+      /* │ Todos os cartões têm o mesmo tamanho                           │ */
+      width: 18rem;
+      height: 26rem;
+
+      /* ┌─ COR DE FUNDO ────────────────────────────────────────────────┐ */
+      /* │ <background-color: var(--shape-base)> cor padrão dos cartões   │ */
+      background-color: var(--shape-base);
+
+      /* ┌─ BORDA ───────────────────────────────────────────────────────┐ */
+      /* │ <border: 1px solid var(--shape-stroke)>                        │ */
+      /* │ - 1px: espessura da borda                                      │ */
+      /* │ - solid: tipo de borda (contínua)                              │ */
+      /* │ - var(--shape-stroke): cor da borda                            │ */
+      border: 1px solid var(--shape-stroke);
+
+      /* ┌─ BORDAS ARREDONDADAS ─────────────────────────────────────────┐ */
+      /* │ <border-radius: 1.5rem> = 24px de arredondamento               │ */
+      /* │ Cria cantos suavizados                                         │ */
+      border-radius: 1.5rem;
+
+      /* ┌─ LAYOUT COM GRID ─────────────────────────────────────────────┐ */
+      /* │ <display: grid> ativa o CSS Grid Layout                        │ */
+      /* │ Permite organizar conteúdo em linhas e colunas                │ */
+      /* │ Alternativa ao Flexbox para layouts mais complexos             │ */
+      display: grid;
+
+      /* ┌─ ESPAÇAMENTO INTERNO ─────────────────────────────────────────┐ */
+      /* │ <padding: 2rem> = 32px de espaço interno em todos os lados     │ */
+      padding: 2rem;
+
+      /* ┌─ TRANSIÇÕES SUAVES ───────────────────────────────────────────┐ */
+      /* │ <transition: scale 600ms ease, background-color 500ms ease>    │ */
+      /* │ Define 2 transições:                                           │ */
+      /* │ 1. scale: 600ms (tamanho do cartão)                            │ */
+      /* │ 2. background-color: 500ms (cor de fundo)                      │ */
+      /* │ ease: função de timing (começa lento, acelera, termina lento)  │ */
+      transition: scale 600ms ease, background-color 500ms ease;
+
+      /* ┌─ POSICIONAMENTO RELATIVO ─────────────────────────────────────┐ */
+      /* │ <position: relative> permite que elementos filhos se posicionem │ */
+      /* │ em relação a este cartão                                       │ */
+      position: relative;
+
+      /* ╔════════════════════════════════════════════════════════════════╗ */
+      /* ║              PRIMEIRO SPAN (LABEL DO PLANO)                    ║ */
+      /* ║  Exemplo: "MENSAL", "SEMESTRAL", "ANUAL"                      ║ */
+      /* ║  <& span:nth-child(1)> = seletor SCSS                          ║ */
+      /* ╚════════════════════════════════════════════════════════════════╝ */
+      & span:nth-child(1) {
+        /* ┌─ SELETOR :nth-child(1) ──────────────────────────────────┐ */
+        /* │ Seleciona o PRIMEIRO filho do elemento pai (<.card>)      │ */
+        /* │ :nth-child(2) seria o segundo, :nth-child(3) o terceiro   │ */
+
+        /* ┌─ COR DO TEXTO ────────────────────────────────────────────┐ */
+        /* │ <color: var(--blue-light)> cor azul clara                  │ */
+        color: var(--blue-light);
+
+        /* ┌─ FONTE ───────────────────────────────────────────────────┐ */
+        /* │ <font: var(--title-xs)> fonte pequena para títulos         │ */
+        font: var(--title-xs);
+      }
+
+      /* ╔════════════════════════════════════════════════════════════════╗ */
+      /* ║          CARTÕES 1 E 3 (MENSAL E ANUAL)                        ║ */
+      /* ║  Estes cartões têm posicionamento absoluto para criar          ║ */
+      /* ║  o efeito de "saída" quando o cartão 2 é destacado             ║ */
+      /* ║  <&:nth-child(1), &:nth-child(3)> = seletor SCSS               ║ */
+      /* ╚════════════════════════════════════════════════════════════════╝ */
+      &:nth-child(1),
+      &:nth-child(3) {
+        /* ┌─ POSICIONAMENTO ABSOLUTO ─────────────────────────────────┐ */
+        /* │ <position: absolute> coloca o cartão fora do fluxo normal  │ */
+        /* │ Permite que se sobreponha a outros elementos               │ */
+        position: absolute;
+
+        /* ┌─ ROTAÇÃO INICIAL ─────────────────────────────────────────┐ */
+        /* │ <rotate: 0deg> sem rotação no estado inicial               │ */
+        /* │ Será alterado ao passar o mouse                            │ */
+        rotate: 0deg;
+
+        /* ┌─ SEM TRANSFORMAÇÃO INICIAL ───────────────────────────────┐ */
+        /* │ <transform: none> sem transformação (escala, translação)   │ */
+        transform: none;
+
+        /* ┌─ ORDEM DE EMPILHAMENTO ───────────────────────────────────┐ */
+        /* │ <z-index: 0> coloca atrás do cartão 2 (que tem z-index: 1)│ */
+        z-index: 0;
+      }
+
+      /* ╔════════════════════════════════════════════════════════════════╗ */
+      /* ║                  CARTÃO 1 - MENSAL                             ║ */
+      /* ║  Primeiro cartão com elementos decorativos (.s1, .s2)          ║ */
+      /* ║  <&:nth-child(1)> = seletor SCSS para primeiro filho           ║ */
+      /* ╚════════════════════════════════════════════════════════════════╝ */
+      &:nth-child(1) {
+
+        /* ┌─ ELEMENTO DECORATIVO S1 ─────────────────────────────────┐ */
+        /* │ <& .s1> = classe decorativa dentro do cartão 1             │ */
+        /* │ Provavelmente uma forma ou ícone decorativo                │ */
+        & .s1 {
+          /* ┌─ POSICIONAMENTO ABSOLUTO ────────────────────────────┐ */
+          /* │ <position: absolute> posiciona em relação ao cartão    │ */
+          position: absolute;
+
+          /* ┌─ POSIÇÃO NO TOPO ────────────────────────────────────┐ */
+          /* │ <top: -1rem> = 16px acima do cartão                    │ */
+          /* │ Valor negativo coloca FORA do cartão (acima)           │ */
+          top: -1rem;
+
+          /* ┌─ POSIÇÃO NA ESQUERDA ────────────────────────────────┐ */
+          /* │ <left: -1.5rem> = 24px à esquerda do cartão            │ */
+          /* │ Valor negativo coloca FORA do cartão (esquerda)        │ */
+          left: -1.5rem;
+        }
+
+        /* ┌─ ELEMENTO DECORATIVO S2 ─────────────────────────────────┐ */
+        /* │ <& .s2> = segunda classe decorativa dentro do cartão 1     │ */
+        & .s2 {
+          /* ┌─ POSICIONAMENTO ABSOLUTO ────────────────────────────┐ */
+          /* │ <position: absolute> posiciona em relação ao cartão    │ */
+          position: absolute;
+
+          /* ┌─ POSIÇÃO NA ESQUERDA ────────────────────────────────┐ */
+          /* │ <left: -2rem> = 32px à esquerda do cartão              │ */
+          left: -2rem;
+
+          /* ┌─ POSIÇÃO NO TOPO ────────────────────────────────────┐ */
+          /* │ <top: 1rem> = 16px abaixo do topo do cartão            │ */
+          top: 1rem;
+        }
+      }
+
+      /* ╔════════════════════════════════════════════════════════════════╗ */
+      /* ║                  CARTÃO 2 - SEMESTRAL (DESTAQUE)               ║ */
+      /* ║  Cartão central com destaque visual                            ║ */
+      /* ║  <&:nth-child(2)> = seletor SCSS para segundo filho            ║ */
+      /* ╚════════════════════════════════════════════════════════════════╝ */
+      &:nth-child(2) {
+        /* ┌─ ORDEM DE EMPILHAMENTO ───────────────────────────────────┐ */
+        /* │ <z-index: 1> coloca este cartão ACIMA dos outros (1 e 3)   │ */
+        z-index: 1;
+
+        /* ┌─ POSICIONAMENTO RELATIVO ─────────────────────────────────┐ */
+        /* │ <position: relative> permite posicionamento de filhos      │ */
+        position: relative;
+
+        /* ┌─ COR DA BORDA DESTACADA ───────────────────────────────────┐ */
+        /* │ <border-color: var(--shape-hover)> cor especial para este  │ */
+        /* │ cartão, diferente dos outros                               │ */
+        border-color: var(--shape-hover);
+
+        /* ┌─ COR DE FUNDO DESTACADA ───────────────────────────────────┐ */
+        /* │ <background-color: var(--shape-hover)> cor de fundo        │ */
+        /* │ diferente, destacando este cartão                          │ */
+        background-color: var(--shape-hover);
+
+        /* ┌─ IMAGEM DECORATIVA (BUNNY) ───────────────────────────────┐ */
+        /* │ <& img[src*="Bunny"]> = seletor de atributo para imagem    │ */
+        /* │ Seleciona imagem cujo src contém "Bunny"                   │ */
+        & img[src*="Bunny"] {
+          /* ┌─ POSICIONAMENTO ABSOLUTO ────────────────────────────┐ */
+          /* │ <position: absolute> posiciona em relação ao cartão    │ */
+          position: absolute;
+
+          /* ┌─ POSIÇÃO NO TOPO ────────────────────────────────────┐ */
+          /* │ <top: -3.25rem> = 52px acima do cartão                 │ */
+          /* │ Coloca a imagem parcialmente fora do cartão            │ */
+          top: -3.25rem;
+
+          /* ┌─ POSIÇÃO NA ESQUERDA ────────────────────────────────┐ */
+          /* │ <left: 2rem> = 32px da borda esquerda                  │ */
+          left: 2rem;
+        }
+
+        /* ┌─ CONTAINER FLEXÍVEL (.flex) ─────────────────────────────┐ */
+        /* │ <& .flex> = classe para organizar elementos em linha      │ */
+        & .flex {
+          /* ┌─ ALINHAMENTO FLEXBOX ────────────────────────────────┐ */
+          /* │ <justify-content: space-between> distribui espaço      │ */
+          /* │ entre os itens (um na esquerda, outro na direita)     │ */
+          justify-content: space-between;
+
+          /* ┌─ PRIMEIRO SPAN (LABEL) ──────────────────────────────┐ */
+          /* │ <& span:nth-child(1)> = primeiro elemento dentro flex │ */
+          & span:nth-child(1) {
+            /* ┌─ COR DO TEXTO (ROSA) ────────────────────────────┐ */
+            /* │ <color: var(--pink-light)> cor rosa clara          │ */
+            color: var(--pink-light);
+
+            /* ┌─ FONTE ───────────────────────────────────────────┐ */
+            /* │ <font: var(--title-xs)> fonte pequena              │ */
+            font: var(--title-xs);
+          }
+
+          /* ┌─ BADGE/TAG (STRONG) ─────────────────────────────────┐ */
+          /* │ <& strong> = elemento em negrito (badge de destaque)  │ */
+          & strong {
+            /* ┌─ BORDAS ARREDONDADAS ────────────────────────────┐ */
+            /* │ <border-radius: 2rem> = 32px (muito arredondado)   │ */
+            /* │ Cria um formato de "pílula"                        │ */
+            border-radius: 2rem;
+
+            /* ┌─ ALINHAMENTO DO TEXTO ────────────────────────────┐ */
+            /* │ <text-align: center> centraliza o texto            │ */
+            text-align: center;
+
+            /* ┌─ ESPAÇAMENTO INTERNO ────────────────────────────┐ */
+            /* │ <padding: .5rem 1.25rem> espaço interno            │ */
+            /* │ - .5rem (8px) acima e abaixo                       │ */
+            /* │ - 1.25rem (20px) esquerda e direita                │ */
+            padding: .5rem 1.25rem;
+
+            /* ┌─ COR DE FUNDO ────────────────────────────────────┐ */
+            /* │ <background-color: var(--shape-stroke)> cor        │ */
+            background-color: var(--shape-stroke);
+
+            /* ┌─ COR DO TEXTO ────────────────────────────────────┐ */
+            /* │ <color: var(--text-body)> cor do texto             │ */
+            color: var(--text-body);
+
+            /* ┌─ FONTE ───────────────────────────────────────────┐ */
+            /* │ <font: var(--tag)> fonte para tags/badges          │ */
+            font: var(--tag);
+
+            /* ┌─ TRANSFORMAÇÃO DE TEXTO ─────────────────────────┐ */
+            /* │ <text-transform: uppercase> converte para MAIÚSCULA│ */
+            /* │ Valores: uppercase, lowercase, capitalize         │ */
+            text-transform: uppercase;
+          }
+        }
+
+        /* ┌─ LISTA DE FEATURES ───────────────────────────────────────┐ */
+        /* │ <& ul[role="list"]> = lista com atributo role="list"      │ */
+        /* │ role="list" é acessibilidade para leitores de tela        │ */
+        & ul[role="list"] {
+          /* ┌─ MARGEM SUPERIOR ────────────────────────────────────┐ */
+          /* │ <margin-top: 3rem> = 48px de espaço acima da lista     │ */
+          margin-top: 3rem;
+        }
+
+        /* ┌─ LINK/BOTÃO ─────────────────────────────────────────────┐ */
+        /* │ <& a> = elemento âncora (link) dentro do cartão           │ */
+        & a {
+          /* ┌─ SEM QUEBRA DE TEXTO ────────────────────────────────┐ */
+          /* │ <text-wrap: nowrap> mantém o texto em uma linha       │ */
+          text-wrap: nowrap;
+
+          /* ┌─ COR DE FUNDO (ROSA ESCURO) ─────────────────────────┐ */
+          /* │ <background-color: var(--pink-dark)> cor rosa escura   │ */
+          background-color: var(--pink-dark);
+
+          /* ┌─ PSEUDO-ELEMENTO DO LINK ────────────────────────────┐ */
+          /* │ <&::before> = elemento decorativo antes do link       │ */
+          &::before {
+            /* ┌─ COR DE FUNDO DO PSEUDO-ELEMENTO ────────────────┐ */
+            /* │ <background-color: var(--pink-base)> cor rosa base │ */
+            background-color: var(--pink-base);
+          }
+        }
+      }
+
+      /* ╔════════════════════════════════════════════════════════════════╗ */
+      /* ║                  CARTÃO 3 - ANUAL                              ║ */
+      /* ║  Terceiro cartão com elementos decorativos (.s3, .s4)          ║ */
+      /* ║  <&:nth-child(3)> = seletor SCSS para terceiro filho           ║ */
+      /* ╚════════════════════════════════════════════════════════════════╝ */
+      &:nth-child(3) {
+
+        /* ┌─ LISTA DE FEATURES ───────────────────────────────────────┐ */
+        /* │ <& ul[role="list"]> = lista com atributo role="list"      │ */
+        & ul[role="list"] {
+          /* ┌─ MARGEM SUPERIOR ────────────────────────────────────┐ */
+          /* │ <margin-top: 2rem> = 32px de espaço acima da lista     │ */
+          margin-top: 2rem;
+        }
+
+        /* ┌─ ELEMENTO DECORATIVO S3 ─────────────────────────────────┐ */
+        /* │ <& .s3> = classe decorativa no canto inferior direito     │ */
+        & .s3 {
+          /* ┌─ POSICIONAMENTO ABSOLUTO ────────────────────────────┐ */
+          /* │ <position: absolute> posiciona em relação ao cartão    │ */
+          position: absolute;
+
+          /* ┌─ POSIÇÃO NA BASE ────────────────────────────────────┐ */
+          /* │ <bottom: -1.5rem> = 24px abaixo do cartão              │ */
+          /* │ Valor negativo coloca FORA do cartão (abaixo)          │ */
+          bottom: -1.5rem;
+
+          /* ┌─ POSIÇÃO NA DIREITA ─────────────────────────────────┐ */
+          /* │ <right: -1.5rem> = 24px à direita do cartão            │ */
+          /* │ Valor negativo coloca FORA do cartão (direita)         │ */
+          right: -1.5rem;
+        }
+
+        /* ┌─ ELEMENTO DECORATIVO S4 ─────────────────────────────────┐ */
+        /* │ <& .s4> = segunda classe decorativa no canto inferior     │ */
+        & .s4 {
+          /* ┌─ POSICIONAMENTO ABSOLUTO ────────────────────────────┐ */
+          /* │ <position: absolute> posiciona em relação ao cartão    │ */
+          position: absolute;
+
+          /* ┌─ POSIÇÃO NA DIREITA ─────────────────────────────────┐ */
+          /* │ <right: 0.5rem> = 8px da borda direita do cartão       │ */
+          right: 0.5rem;
+
+          /* ┌─ POSIÇÃO NA BASE ────────────────────────────────────┐ */
+          /* │ <bottom: -2rem> = 32px abaixo do cartão                │ */
+          bottom: -2rem;
+        }
+      }
+
+      /* ╔════════════════════════════════════════════════════════════════╗ */
+      /* ║                    TÍTULO DO CARTÃO (H3)                       ║ */
+      /* ║  Nome do plano (ex: "Plano Básico")                            ║ */
+      /* ║  <& h3> = seletor SCSS para elemento <h3> dentro do cartão     ║ */
+      /* ╚════════════════════════════════════════════════════════════════╝ */
+      & h3 {
+        /* ┌─ MARGENS VERTICAIS ───────────────────────────────────────┐ */
+        /* │ <margin-block: 1.5rem .5rem> espaçamento vertical          │ */
+        /* │ - 1.5rem (24px) acima                                      │ */
+        /* │ - .5rem (8px) abaixo                                       │ */
+        margin-block: 1.5rem .5rem;
+
+        /* ┌─ FONTE ───────────────────────────────────────────────────┐ */
+        /* │ <font: var(--title-md)> fonte média para títulos           │ */
+        font: var(--title-md);
+
+        /* ┌─ ELEMENTO SMALL DENTRO DO H3 ────────────────────────────┐ */
+        /* │ <& small> = elemento pequeno dentro do h3                 │ */
+        /* │ Exemplo: "Plano Básico <small>(Recomendado)</small>"      │ */
+        & small {
+          /* ┌─ FONTE ───────────────────────────────────────────────┐ */
+          /* │ <font: var(--title-xs)> fonte extra pequena             │ */
+          font: var(--title-xs);
+        }
+      }
+
+      /* ┌─ SPAN APÓS O H3 ──────────────────────────────────────────────┐ */
+      /* │ <& h3+span> = seletor adjacente (span que vem logo após h3)   │ */
+      /* │ Geralmente contém descrição ou subtítulo                      │ */
+      & h3+span {
+        /* ┌─ FONTE ───────────────────────────────────────────────────┐ */
+        /* │ <font: var(--body-sm)> fonte pequena para corpo de texto   │ */
+        font: var(--body-sm);
+
+        /* ┌─ COR DO TEXTO ────────────────────────────────────────────┐ */
+        /* │ <color: var(--text-label)> cor para labels/descrições      │ */
+        color: var(--text-label);
+
+        /* ┌─ OPACIDADE ───────────────────────────────────────────────┐ */
+        /* │ <opacity: 0.9> deixa levemente transparente (90% opaco)    │ */
+        /* │ Valores: 0 (invisível) a 1 (totalmente opaco)             │ */
+        opacity: 0.9;
+      }
+
+      /* ╔════════════════════════════════════════════════════════════════╗ */
+      /* ║                    LISTA DE FEATURES                           ║ */
+      /* ║  Lista com checkmarks dos recursos incluídos no plano          ║ */
+      /* ║  <& ul[role="list"]> = lista com atributo role="list"          ║ */
+      /* ╚════════════════════════════════════════════════════════════════╝ */
+      & ul[role="list"] {
+        /* ┌─ MARGENS VERTICAIS ───────────────────────────────────────┐ */
+        /* │ <margin-block: 5rem 1.5rem> espaçamento vertical           │ */
+        /* │ - 5rem (80px) acima                                        │ */
+        /* │ - 1.5rem (24px) abaixo                                     │ */
+        margin-block: 5rem 1.5rem;
+
+        /* ┌─ LAYOUT COM GRID ─────────────────────────────────────────┐ */
+        /* │ <display: grid> ativa CSS Grid Layout                      │ */
+        /* │ Organiza itens em linhas e colunas                        │ */
+        display: grid;
+
+        /* ┌─ ESPAÇAMENTO ENTRE ITENS ────────────────────────────────┐ */
+        /* │ <gap: .75rem> = 12px de espaço entre cada item            │ */
+        gap: .75rem;
+
+        /* ┌─ ITEM DA LISTA (LI) ──────────────────────────────────────┐ */
+        /* │ <& li> = elemento de lista dentro de <ul>                 │ */
+        & li {
+          /* ┌─ SEM QUEBRA DE TEXTO ────────────────────────────────┐ */
+          /* │ <text-wrap: nowrap> mantém o texto em uma linha       │ */
+          text-wrap: nowrap;
+
+          /* ┌─ LAYOUT FLEXÍVEL ────────────────────────────────────┐ */
+          /* │ <display: flex> ativa Flexbox para organizar itens    │ */
+          display: flex;
+
+          /* ┌─ ALINHAMENTO VERTICAL ────────────────────────────────┐ */
+          /* │ <align-items: center> centraliza itens verticalmente   │ */
+          align-items: center;
+
+          /* ┌─ COR DO TEXTO ────────────────────────────────────────┐ */
+          /* │ <color: var(--text-label)> cor para labels             │ */
+          color: var(--text-label);
+
+          /* ┌─ FONTE ───────────────────────────────────────────────┐ */
+          /* │ <font: var(--body-xs)> fonte extra pequena             │ */
+          font: var(--body-xs);
+
+          /* ┌─ ESPAÇAMENTO ENTRE ITENS ────────────────────────────┐ */
+          /* │ <gap: .5rem> = 8px entre ícone e texto                │ */
+          gap: .5rem;
+
+          /* ┌─ ÍCONE/IMAGEM DA LISTA ───────────────────────────────┐ */
+          /* │ <& img> = imagem dentro do item (checkmark)            │ */
+          & img {
+            /* ┌─ PROPORÇÃO DE ASPECTO ────────────────────────────┐ */
+            /* │ <aspect-ratio: 1> mantém proporção quadrada        │ */
+            aspect-ratio: 1;
+
+            /* ┌─ LARGURA ─────────────────────────────────────────┐ */
+            /* │ <width: .75rem> = 12px (ícone pequeno)             │ */
+            width: .75rem;
+          }
+        }
+      }
+
+      /* ╔════════════════════════════════════════════════════════════════╗ */
+      /* ║                    BOTÃO/LINK DO CARTÃO                        ║ */
+      /* ║  Botão "Escolher Plano" ou similar                            ║ */
+      /* ║  <& a> = elemento âncora (link) dentro do cartão               ║ */
+      /* ╚════════════════════════════════════════════════════════════════╝ */
+      & a {
+        /* ┌─ SEM QUEBRA DE TEXTO ────────────────────────────────────┐ */
+        /* │ <text-wrap: nowrap> mantém o texto em uma linha           │ */
+        text-wrap: nowrap;
+
+        /* ┌─ POSICIONAMENTO RELATIVO ─────────────────────────────────┐ */
+        /* │ <position: relative> permite posicionamento de filhos      │ */
+        position: relative;
+
+        /* ┌─ BORDAS ARREDONDADAS ─────────────────────────────────────┐ */
+        /* │ <border-radius: .5rem> = 8px de arredondamento             │ */
+        border-radius: .5rem;
+
+        /* ┌─ COR DE FUNDO (AZUL ESCURO) ──────────────────────────────┐ */
+        /* │ <background-color: var(--blue-dark)> cor azul escura       │ */
+        background-color: var(--blue-dark);
+
+        /* ┌─ ESPAÇAMENTO INTERNO ─────────────────────────────────────┐ */
+        /* │ <padding: .75rem> = 12px de espaço interno                │ */
+        padding: .75rem;
+
+        /* ┌─ ALINHAMENTO DO TEXTO ────────────────────────────────────┐ */
+        /* │ <text-align: center> centraliza o texto                   │ */
+        text-align: center;
+
+        /* ┌─ FONTE ───────────────────────────────────────────────────┐ */
+        /* │ <font: var(--button)> fonte para botões                    │ */
+        font: var(--button);
+
+        /* ┌─ ORDEM DE EMPILHAMENTO ───────────────────────────────────┐ */
+        /* │ <z-index: 1> coloca acima do pseudo-elemento <::before>    │ */
+        z-index: 1;
+
+        /* ┌─ PSEUDO-ELEMENTO PARA EFEITO DE HOVER ────────────────────┐ */
+        /* │ <&::before> = elemento decorativo para animação           │ */
+        /* │ Cria efeito de "ripple" ao passar o mouse                 │ */
+        &::before {
+          /* ┌─ OBRIGATÓRIO PARA PSEUDO-ELEMENTO ────────────────────┐ */
+          /* │ <content: ""> necessário para criar o pseudo-elemento  │ */
+          content: "";
+
+          /* ┌─ POSICIONAMENTO ABSOLUTO ────────────────────────────┐ */
+          /* │ <position: absolute> posiciona em relação ao link      │ */
+          position: absolute;
+
+          /* ┌─ COR DE FUNDO ────────────────────────────────────────┐ */
+          /* │ <background-color: var(--blue-mid)> cor azul média     │ */
+          background-color: var(--blue-mid);
+
+          /* ┌─ DIMENSÕES TOTAIS ────────────────────────────────────┐ */
+          /* │ <width: 100%> e <height: 100%> cobre todo o link      │ */
+          width: 100%;
+          height: 100%;
+
+          /* ┌─ POSIÇÃO INICIAL ─────────────────────────────────────┐ */
+          /* │ <top: 0> e <left: 0> alinha ao canto superior esquerdo│ */
+          top: 0;
+          left: 0;
+
+          /* ┌─ BORDAS ARREDONDADAS ─────────────────────────────────┐ */
+          /* │ <border-radius: inherit> herda do elemento pai (link)  │ */
+          border-radius: inherit;
+
+          /* ┌─ ORDEM DE EMPILHAMENTO ───────────────────────────────┐ */
+          /* │ <z-index: -1> coloca atrás do texto do link            │ */
+          z-index: -1;
+
+          /* ┌─ CLIPPING (RECORTE) ───────────────────────────────────┐ */
+          /* │ <clip-path: circle(0%)> começa como círculo invisível  │ */
+          /* │ Será expandido ao passar o mouse                       │ */
+          clip-path: circle(0%);
+
+          /* ┌─ TRANSIÇÃO SUAVE ────────────────────────────────────┐ */
+          /* │ <transition: clip-path 500ms ease> anima o clipping    │ */
+          /* │ 500ms de duração com easing suave                      │ */
+          transition: clip-path 500ms ease;
+        }
+
+        /* ┌─ EFEITO AO PASSAR O MOUSE ────────────────────────────────┐ */
+        /* │ <&:hover::before> = pseudo-elemento ao passar o mouse     │ */
+        &:hover::before {
+          /* ┌─ CLIPPING EXPANDIDO ──────────────────────────────────┐ */
+          /* │ <clip-path: circle(100%)> expande para círculo completo│ */
+          /* │ Cria efeito de "ripple" ou "onda"                      │ */
+          clip-path: circle(100%);
+        }
+      }
+
+      /* ╔════════════════════════════════════════════════════════════════╗ */
+      /* ║                    EFEITO AO PASSAR O MOUSE                    ║ */
+      /* ║  Animações e mudanças visuais quando o cartão é destacado      ║ */
+      /* ║  <&:hover> = pseudo-classe ao passar o mouse                   ║ */
+      /* ╚════════════════════════════════════════════════════════════════╝ */
+      &:hover {
+        /* ┌─ ESCALA (ZOOM) ───────────────────────────────────────────┐ */
+        /* │ <scale: 1.05> aumenta o tamanho em 5%                      │ */
+        /* │ Valores: 1 (tamanho normal), 1.05 (5% maior), 2 (dobro)   │ */
+        scale: 1.05;
+
+        /* ┌─ COR DE FUNDO DESTACADA ───────────────────────────────────┐ */
+        /* │ <background-color: var(--shape-hover)> cor ao passar mouse │ */
+        background-color: var(--shape-hover);
+
+        /* ┌─ BORDA TRANSPARENTE ───────────────────────────────────────┐ */
+        /* │ <border-color: transparent> torna a borda invisível        │ */
+        border-color: transparent;
+
+        /* ┌─ ORDEM DE EMPILHAMENTO ───────────────────────────────────┐ */
+        /* │ <z-index: 2> coloca acima de todos os outros cartões      │ */
+        z-index: 2;
+
+        /* ┌─ SOMBRA PROJETADA ────────────────────────────────────────┐ */
+        /* │ <filter: drop-shadow(...)> cria sombra ao redor do cartão │ */
+        /* │ - 0px 0px: sem deslocamento                                │ */
+        /* │ - 3rem: raio de 48px                                       │ */
+        /* │ - var(--shape-hover): cor da sombra                        │ */
+        filter: drop-shadow(0px 0px 3rem var(--shape-hover));
+
+        /* ┌─ ROTAÇÃO DOS ELEMENTOS DECORATIVOS S1 E S2 ────────────────┐ */
+        /* │ <& .s1, & .s2> = elementos decorativos do cartão 1        │ */
+        & .s1,
+        & .s2 {
+          /* ┌─ ROTAÇÃO NEGATIVA ────────────────────────────────────┐ */
+          /* │ <rotate: -30deg> rotaciona -30 graus (sentido horário) │ */
+          rotate: -30deg;
+        }
+
+        /* ┌─ ROTAÇÃO DOS ELEMENTOS DECORATIVOS S3 E S4 ────────────────┐ */
+        /* │ <& .s3, & .s4> = elementos decorativos do cartão 3        │ */
+        & .s3,
+        & .s4 {
+          /* ┌─ ROTAÇÃO POSITIVA ────────────────────────────────────┐ */
+          /* │ <rotate: 30deg> rotaciona +30 graus (sentido anti-hor.)│ */
+          rotate: 30deg;
+        }
+      }
+    }
+  }
+}
+
+/* ╔════════════════════════════════════════════════════════════════════════════╗ */
+/* ║          CARTÕES NÃO DESTACADOS (QUANDO UM CARTÃO ESTÁ EM HOVER)          ║ */
+/* ║  Reduz a ênfase visual dos cartões que não estão sendo destacados          ║ */
+/* ║  <.cards:has(.card:hover)> = seletor :has (contém um cartão em hover)      ║ */
+/* ╚════════════════════════════════════════════════════════════════════════════╝ */
+.cards:has(.card:hover) .card:not(:hover) {
+  /* ┌─ COR DE FUNDO PADRÃO ─────────────────────────────────────────────────┐ */
+  /* │ <background-color: var(--shape-base)> volta à cor padrão               │ */
+  background-color: var(--shape-base);
+
+  /* ┌─ ESCALA NORMAL ───────────────────────────────────────────────────────┐ */
+  /* │ <scale: 1> volta ao tamanho normal (sem zoom)                          │ */
+  scale: 1;
+
+  /* ┌─ ORDEM DE EMPILHAMENTO ───────────────────────────────────────────────┐ */
+  /* │ <z-index: 0> coloca atrás do cartão destacado                          │ */
+  z-index: 0;
+
+  /* ┌─ TRANSIÇÕES SUAVES ───────────────────────────────────────────────────┐ */
+  /* │ <transition: ...> anima as mudanças de cor e borda                     │ */
+  /* │ - background-color: 300ms                                              │ */
+  /* │ - border-color: 300ms                                                  │ */
+  transition: background-color 300ms ease, border-color 300ms ease;
+}
+
+/* ╔════════════════════════════════════════════════════════════════════════════╗ */
+/* ║              ANIMAÇÃO DO CARTÃO 1 (MENSAL) AO PASSAR O MOUSE               ║ */
+/* ║  Cartão 1 sai para a esquerda quando o mouse passa sobre .cards            ║ */
+/* ║  <.prices .cards:hover .card:nth-child(1)> = seletor específico             ║ */
+/* ╚════════════════════════════════════════════════════════════════════════════╝ */
+.prices .cards:hover .card:nth-child(1) {
+  /* ┌─ APLICAÇÃO DE ANIMAÇÃO ───────────────────────────────────────────────┐ */
+  /* │ <animation: slideOutCard1 0.5s ease-out forwards>                      │ */
+  /* │ - slideOutCard1: nome da animação (definida em @keyframes)             │ */
+  /* │ - 0.5s: duração de 500 milissegundos                                   │ */
+  /* │ - ease-out: começa rápido, termina lento                               │ */
+  /* │ - forwards: mantém o estado final da animação                          │ */
+  animation: slideOutCard1 0.5s ease-out forwards;
+}
+
+/* ╔════════════════════════════════════════════════════════════════════════════╗ */
+/* ║              ANIMAÇÃO DO CARTÃO 3 (ANUAL) AO PASSAR O MOUSE                ║ */
+/* ║  Cartão 3 sai para a direita quando o mouse passa sobre .cards             ║ */
+/* ║  <.prices .cards:hover .card:nth-child(3)> = seletor específico             ║ */
+/* ╚════════════════════════════════════════════════════════════════════════════╝ */
+.prices .cards:hover .card:nth-child(3) {
+  /* ┌─ APLICAÇÃO DE ANIMAÇÃO ───────────────────────────────────────────────┐ */
+  /* │ <animation: slideOutCard3 0.5s ease-out forwards>                      │ */
+  /* │ - slideOutCard3: nome da animação (definida em @keyframes)             │ */
+  /* │ - 0.5s: duração de 500 milissegundos                                   │ */
+  /* │ - ease-out: começa rápido, termina lento                               │ */
+  /* │ - forwards: mantém o estado final da animação                          │ */
+  animation: slideOutCard3 0.5s ease-out forwards;
+}
+
+/* ╔════════════════════════════════════════════════════════════════════════════╗ */
+/* ║                    KEYFRAMES - ANIMAÇÃO DO CARTÃO 1                        ║ */
+/* ║  Define os estados inicial e final da animação do cartão mensal            ║ */
+/* ║  <@keyframes slideOutCard1> = define a sequência de animação                ║ */
+/* ╚════════════════════════════════════════════════════════════════════════════╝ */
+@keyframes slideOutCard1 {
+
+  /* ┌─ ESTADO INICIAL (from) ───────────────────────────────────────────────┐ */
+  /* │ <from> = 0% da animação (início)                                       │ */
+  from {
+    /* ┌─ SEM TRANSFORMAÇÃO ───────────────────────────────────────────────┐ */
+    /* │ <transform: none> nenhuma transformação aplicada                   │ */
+    transform: none;
+
+    /* ┌─ SEM ROTAÇÃO ─────────────────────────────────────────────────────┐ */
+    /* │ <rotate: 0deg> sem rotação                                         │ */
+    rotate: 0deg;
+  }
+
+  /* ┌─ ESTADO FINAL (to) ───────────────────────────────────────────────────┐ */
+  /* │ <to> = 100% da animação (fim)                                          │ */
+  to {
+    /* ┌─ TRANSLAÇÃO (MOVIMENTO) ──────────────────────────────────────────┐ */
+    /* │ <transform: translate(-19rem, 3rem)> move o cartão                │ */
+    /* │ - -19rem: 304px para a ESQUERDA (valor negativo)                  │ */
+    /* │ - 3rem: 48px para BAIXO (valor positivo)                          │ */
+    transform: translate(-19rem, 3rem);
+
+    /* ┌─ ROTAÇÃO ─────────────────────────────────────────────────────────┐ */
+    /* │ <rotate: -8deg> rotaciona -8 graus (sentido horário)               │ */
+    rotate: -8deg;
+  }
+}
+
+/* ╔════════════════════════════════════════════════════════════════════════════╗ */
+/* ║                    KEYFRAMES - ANIMAÇÃO DO CARTÃO 3                        ║ */
+/* ║  Define os estados inicial e final da animação do cartão anual             ║ */
+/* ║  <@keyframes slideOutCard3> = define a sequência de animação                ║ */
+/* ╚════════════════════════════════════════════════════════════════════════════╝ */
+@keyframes slideOutCard3 {
+
+  /* ┌─ ESTADO INICIAL (from) ───────────────────────────────────────────────┐ */
+  /* │ <from> = 0% da animação (início)                                       │ */
+  from {
+    /* ┌─ SEM TRANSFORMAÇÃO ───────────────────────────────────────────────┐ */
+    /* │ <transform: none> nenhuma transformação aplicada                   │ */
+    transform: none;
+
+    /* ┌─ SEM ROTAÇÃO ─────────────────────────────────────────────────────┐ */
+    /* │ <rotate: 0deg> sem rotação                                         │ */
+    rotate: 0deg;
+  }
+
+  /* ┌─ ESTADO FINAL (to) ───────────────────────────────────────────────────┐ */
+  /* │ <to> = 100% da animação (fim)                                          │ */
+  to {
+    /* ┌─ TRANSLAÇÃO (MOVIMENTO) ──────────────────────────────────────────┐ */
+    /* │ <transform: translate(19rem, 3rem)> move o cartão                 │ */
+    /* │ - 19rem: 304px para a DIREITA (valor positivo)                    │ */
+    /* │ - 3rem: 48px para BAIXO (valor positivo)                          │ */
+    transform: translate(19rem, 3rem);
+
+    /* ┌─ ROTAÇÃO ─────────────────────────────────────────────────────────┐ */
+    /* │ <rotate: 8deg> rotaciona +8 graus (sentido anti-horário)           │ */
+    rotate: 8deg;
+  }
+}
+
+/* ╔════════════════════════════════════════════════════════════════════════════╗ */
+/* ║                    MEDIA QUERY - TELAS PEQUENAS                            ║ */
+/* ║  Ajusta o layout para dispositivos com largura máxima de 500px             ║ */
+/* ║  <@media (width <=500px)> = aplica estilos para telas pequenas              ║ */
+/* ╚════════════════════════════════════════════════════════════════════════════╝ */
+@media (width <=500px) {
+
+  /* ┌─ SEÇÃO DE PREÇOS ─────────────────────────────────────────────────────┐ */
+  /* │ <.prices> = elemento raiz da seção                                     │ */
+  .prices {
+
+    /* ┌─ TÍTULO PRINCIPAL (H2) ───────────────────────────────────────────┐ */
+    /* │ <& h2> = título dentro de <.prices>                               │ */
+    & h2 {
+      /* ┌─ REMOVE MARGEM INFERIOR ──────────────────────────────────────┐ */
+      /* │ <margin-bottom: 0> remove o espaço abaixo do título            │ */
+      /* │ Em telas pequenas, economiza espaço                            │ */
+      margin-bottom: 0;
+    }
+
+    /* ┌─ CONTAINER DOS CARTÕES ───────────────────────────────────────────┐ */
+    /* │ <& .cards> = container que organiza os cartões                     │ */
+    & .cards {
+      /* ┌─ DIREÇÃO VERTICAL ────────────────────────────────────────────┐ */
+      /* │ <flex-direction: column> alinha cartões em coluna (vertical)   │ */
+      /* │ Em telas pequenas, empilha os cartões                          │ */
+      flex-direction: column;
+
+      /* ┌─ ALINHAMENTO HORIZONTAL ──────────────────────────────────────┐ */
+      /* │ <align-items: center> centraliza os cartões horizontalmente    │ */
+      align-items: center;
+
+      /* ┌─ ALINHAMENTO VERTICAL ────────────────────────────────────────┐ */
+      /* │ <justify-content: center> centraliza os cartões verticalmente  │ */
+      justify-content: center;
+
+      /* ┌─ ESPAÇAMENTO ENTRE CARTÕES ───────────────────────────────────┐ */
+      /* │ <gap: 1.5rem> = 24px de espaço entre cada cartão              │ */
+      gap: 1.5rem;
+
+      /* ┌─ CONTEÚDO VISÍVEL ────────────────────────────────────────────┐ */
+      /* │ <overflow: visible> permite que conteúdo ultrapasse o container│ */
+      /* │ Necessário para elementos decorativos fora do cartão           │ */
+      overflow: visible;
+
+      /* ┌─ ESPAÇAMENTO INTERNO ─────────────────────────────────────────┐ */
+      /* │ <padding-block: 3rem 6.5rem> espaçamento vertical              │ */
+      /* │ - 3rem (48px) no topo                                          │ */
+      /* │ - 6.5rem (104px) na base                                       │ */
+      padding-block: 3rem 6.5rem;
+
+      /* ┌─ CARTÃO ──────────────────────────────────────────────────────┐ */
+      /* │ <& .card> = cada cartão de preço                              │ */
+      & .card {
+        /* ┌─ LARGURA REDUZIDA ────────────────────────────────────────┐ */
+        /* │ <width: 17rem> = 272px (reduzido de 18rem)                 │ */
+        width: 17rem;
+
+        /* ┌─ ALTURA REDUZIDA ─────────────────────────────────────────┐ */
+        /* │ <height: 25rem> = 400px (reduzido de 26rem)                │ */
+        height: 25rem;
+
+        /* ┌─ CARTÃO 1 - MENSAL ───────────────────────────────────────┐ */
+        /* │ <&:nth-child(1)> = primeiro cartão                        │ */
+        &:nth-child(1) {
+          /* ┌─ SEM ROTAÇÃO ─────────────────────────────────────────┐ */
+          /* │ <rotate: 0deg> remove a rotação                        │ */
+          rotate: 0deg;
+
+          /* ┌─ SEM TRANSFORMAÇÃO ───────────────────────────────────┐ */
+          /* │ <transform: none> remove qualquer transformação        │ */
+          transform: none;
+
+          /* ┌─ POSICIONAMENTO RELATIVO ────────────────────────────┐ */
+          /* │ <position: relative> volta ao fluxo normal             │ */
+          position: relative;
+        }
+
+        /* ┌─ CARTÃO 3 - ANUAL ────────────────────────────────────────┐ */
+        /* │ <&:nth-child(3)> = terceiro cartão                        │ */
+        &:nth-child(3) {
+          /* ┌─ SEM ROTAÇÃO ─────────────────────────────────────────┐ */
+          /* │ <rotate: 0deg> remove a rotação                        │ */
+          rotate: 0deg;
+
+          /* ┌─ SEM TRANSFORMAÇÃO ───────────────────────────────────┐ */
+          /* │ <transform: none> remove qualquer transformação        │ */
+          transform: none;
+
+          /* ┌─ POSICIONAMENTO RELATIVO ────────────────────────────┐ */
+          /* │ <position: relative> volta ao fluxo normal             │ */
+          position: relative;
+        }
+
+        /* ┌─ EFEITO AO PASSAR O MOUSE ────────────────────────────────┐ */
+        /* │ <&:hover> = pseudo-classe ao passar o mouse               │ */
+        &:hover {
+          /* ┌─ SEM ZOOM ────────────────────────────────────────────┐ */
+          /* │ <scale: none> remove o efeito de zoom                  │ */
+          /* │ Em telas pequenas, zoom pode causar problemas          │ */
+          scale: none;
+
+          /* ┌─ BORDA TRANSPARENTE ──────────────────────────────────┐ */
+          /* │ <border-color: transparent> torna a borda invisível    │ */
+          border-color: transparent;
+        }
+      }
+    }
+  }
+
+  /* ┌─ REMOVE ANIMAÇÃO DO CARTÃO 1 ─────────────────────────────────────────┐ */
+  /* │ <.prices .cards:hover .card:nth-child(1)> = cartão 1 em hover         │ */
+  .prices .cards:hover .card:nth-child(1) {
+    /* ┌─ SEM ANIMAÇÃO ────────────────────────────────────────────────────┐ */
+    /* │ <animation: none> desativa a animação slideOutCard1                │ */
+    /* │ Em telas pequenas, animação não é necessária                       │ */
+    animation: none;
+  }
+
+  /* ┌─ REMOVE ANIMAÇÃO DO CARTÃO 3 ─────────────────────────────────────────┐ */
+  /* │ <.prices .cards:hover .card:nth-child(3)> = cartão 3 em hover         │ */
+  .prices .cards:hover .card:nth-child(3) {
+    /* ┌─ SEM ANIMAÇÃO ────────────────────────────────────────────────────┐ */
+    /* │ <animation: none> desativa a animação slideOutCard3                │ */
+    /* │ Em telas pequenas, animação não é necessária                       │ */
+    animation: none;
+  }
+}

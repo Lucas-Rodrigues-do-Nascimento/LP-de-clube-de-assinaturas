@@ -1,0 +1,141 @@
+/* ╔════════════════════════════════════════════════════════════════════════════╗ */
+/* ║                    UTILITY CLASSES - CLASSES UTILITÁRIAS                   ║ */
+/* ║  Classes reutilizáveis para aplicar estilos comuns em múltiplos elementos  ║ */
+/* ║  Segue a metodologia de Utility-First CSS (ex: Tailwind CSS)               ║ */
+/* ╚════════════════════════════════════════════════════════════════════════════╝ */
+
+/* ╔════════════════════════════════════════════════════════════════════════════╗ */
+/* ║                    CLASSE .flex - FLEXBOX LAYOUT                           ║ */
+/* ║  Ativa o CSS Flexbox para organizar elementos em linha ou coluna           ║ */
+/* ║  Uso: <div class="flex">...</div>                                          ║ */
+/* ╚════════════════════════════════════════════════════════════════════════════╝ */
+.flex {
+  /* ┌─ ATIVA FLEXBOX ───────────────────────────────────────────────────────┐ */
+  /* │ <display: flex> ativa o CSS Flexbox Layout                             │ */
+  /* │ Permite organizar elementos filhos em linha (padrão) ou coluna         │ */
+  /* │ Propriedades relacionadas:                                             │ */
+  /* │ - flex-direction: row (padrão), column, row-reverse, column-reverse   │ */
+  /* │ - justify-content: alinha no eixo principal (horizontal em row)        │ */
+  /* │ - align-items: alinha no eixo transversal (vertical em row)            │ */
+  /* │ - gap: espaçamento entre itens                                         │ */
+  /* │ - flex-wrap: wrap (quebra linha), nowrap (padrão)                      │ */
+  display: flex;
+}
+
+/* ╔════════════════════════════════════════════════════════════════════════════╗ */
+/* ║              CLASSE .items-center - CENTRALIZAÇÃO FLEXBOX                  ║ */
+/* ║  Centraliza elementos tanto horizontal quanto verticalmente usando Flexbox ║ */
+/* ║  Uso: <div class="items-center">...</div>                                  ║ */
+/* ║  Nota: Geralmente usada junto com <.flex>                                  ║ */
+/* ╚════════════════════════════════════════════════════════════════════════════╝ */
+.items-center {
+  /* ┌─ ALINHAMENTO NO EIXO TRANSVERSAL ─────────────────────────────────────┐ */
+  /* │ <align-items: center> centraliza elementos verticalmente               │ */
+  /* │ Funciona no eixo transversal (perpendicular ao flex-direction)         │ */
+  /* │ Valores:                                                               │ */
+  /* │ - flex-start: alinha no início (padrão)                                │ */
+  /* │ - center: centraliza                                                   │ */
+  /* │ - flex-end: alinha no final                                            │ */
+  /* │ - stretch: estica para preencher o espaço                              │ */
+  /* │ - baseline: alinha pela linha de base do texto                         │ */
+  align-items: center;
+
+  /* ┌─ ALINHAMENTO NO EIXO PRINCIPAL ───────────────────────────────────────┐ */
+  /* │ <justify-content: center> centraliza elementos horizontalmente         │ */
+  /* │ Funciona no eixo principal (definido por flex-direction)               │ */
+  /* │ Valores:                                                               │ */
+  /* │ - flex-start: alinha no início (padrão)                                │ */
+  /* │ - center: centraliza                                                   │ */
+  /* │ - flex-end: alinha no final                                            │ */
+  /* │ - space-between: distribui com espaço entre itens                      │ */
+  /* │ - space-around: distribui com espaço ao redor                          │ */
+  /* │ - space-evenly: distribui com espaço igual                             │ */
+  justify-content: center;
+}
+
+/* ╔════════════════════════════════════════════════════════════════════════════╗ */
+/* ║                    CLASSE .grid - CSS GRID LAYOUT                          ║ */
+/* ║  Ativa o CSS Grid para organizar elementos em linhas e colunas             ║ */
+/* ║  Uso: <div class="grid">...</div>                                          ║ */
+/* ╚════════════════════════════════════════════════════════════════════════════╝ */
+.grid {
+  /* ┌─ ATIVA CSS GRID ──────────────────────────────────────────────────────┐ */
+  /* │ <display: grid> ativa o CSS Grid Layout                                │ */
+  /* │ Permite organizar elementos em linhas e colunas de forma mais complexa │ */
+  /* │ Propriedades relacionadas:                                             │ */
+  /* │ - grid-template-columns: define número e tamanho das colunas           │ */
+  /* │ - grid-template-rows: define número e tamanho das linhas               │ */
+  /* │ - gap: espaçamento entre itens                                         │ */
+  /* │ - grid-auto-flow: row (padrão), column                                 │ */
+  /* │ - justify-items: alinha itens horizontalmente                          │ */
+  /* │ - align-items: alinha itens verticalmente                              │ */
+  display: grid;
+}
+
+/* ╔════════════════════════════════════════════════════════════════════════════╗ */
+/* ║              CLASSE .desktop-only - VISIBILIDADE RESPONSIVA                ║ */
+/* ║  Esconde elementos em telas pequenas, mostra apenas em desktop             ║ */
+/* ║  Uso: <div class="desktop-only">...</div>                                  ║ */
+/* ║  Padrão: Mobile-First (escondido por padrão)                               ║ */
+/* ╚════════════════════════════════════════════════════════════════════════════╝ */
+.desktop-only {
+  /* ┌─ ESCONDE O ELEMENTO ──────────────────────────────────────────────────┐ */
+  /* │ <display: none> remove o elemento do fluxo do documento                │ */
+  /* │ O elemento não ocupa espaço e não é renderizado                        │ */
+  /* │ Diferente de visibility: hidden (que ocupa espaço)                     │ */
+  /* │ Padrão: Mobile-First (escondido em telas pequenas)                     │ */
+  display: none;
+}
+
+/* ╔════════════════════════════════════════════════════════════════════════════╗ */
+/* ║                    MEDIA QUERY - TELAS DESKTOP                             ║ */
+/* ║  Aplica estilos para dispositivos com largura mínima de 750px              ║ */
+/* ║  <@media (width >= 750px)> = media query para telas grandes                ║ */
+/* ║  Breakpoint: 750px é considerado o início do layout desktop                ║ */
+/* ╚════════════════════════════════════════════════════════════════════════════╝ */
+@media (width >=750px) {
+
+  /* ┌─ CLASSE .desktop-only ────────────────────────────────────────────────┐ */
+  /* │ <.desktop-only> = elementos que devem aparecer apenas em desktop      │ */
+  .desktop-only {
+    /* ┌─ MOSTRA O ELEMENTO ───────────────────────────────────────────────┐ */
+    /* │ <display: inline-block> mostra o elemento como bloco inline        │ */
+    /* │ Valores de display:                                                │ */
+    /* │ - none: esconde o elemento                                         │ */
+    /* │ - block: elemento em bloco (ocupa linha inteira)                    │ */
+    /* │ - inline: elemento inline (flui com texto)                         │ */
+    /* │ - inline-block: combina inline e block                             │ */
+    /* │ - flex: ativa Flexbox                                              │ */
+    /* │ - grid: ativa CSS Grid                                             │ */
+    /* │ Escolha inline-block para elementos que precisam de dimensões      │ */
+    display: inline-block;
+  }
+}
+
+/* ╔════════════════════════════════════════════════════════════════════════════╗ */
+/* ║                    RESUMO E BOAS PRÁTICAS                                  ║ */
+/* ║                                                                             ║ */
+/* ║  UTILITY CLASSES:                                                          ║ */
+/* ║  - São classes pequenas e reutilizáveis                                    ║ */
+/* ║  - Aplicam um único estilo ou um conjunto pequeno de estilos                ║ */
+/* ║  - Facilitam manutenção e consistência visual                              ║ */
+/* ║  - Reduzem repetição de código CSS                                         ║ */
+/* ║                                                                             ║ */
+/* ║  FLEXBOX vs GRID:                                                          ║ */
+/* ║  - Flexbox: melhor para layouts 1D (linha ou coluna)                        ║ */
+/* ║  - Grid: melhor para layouts 2D (linhas e colunas)                         ║ */
+/* ║                                                                             ║ */
+/* ║  MOBILE-FIRST:                                                             ║ */
+/* ║  - Estilos padrão para telas pequenas                                      ║ */
+/* ║  - Media queries para telas maiores (min-width)                            ║ */
+/* ║  - Mais eficiente e melhor para performance                                ║ */
+/* ║                                                                             ║ */
+/* ║  DISPLAY PROPERTY:                                                         ║ */
+/* ║  - none: remove do fluxo (não ocupa espaço)                                ║ */
+/* ║  - block: ocupa linha inteira                                              ║ */
+/* ║  - inline: flui com texto                                                  ║ */
+/* ║  - inline-block: combina características                                   ║ */
+/* ║  - flex: ativa Flexbox                                                     ║ */
+/* ║  - grid: ativa CSS Grid                                                    ║ */
+/* ║                                                                             ║ */
+/* ╚════════════════════════════════════════════════════════════════════════════╝ */

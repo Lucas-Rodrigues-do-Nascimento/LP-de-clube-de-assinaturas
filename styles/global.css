@@ -1,0 +1,145 @@
+*,
+*::after,
+*::before {
+  /* RESET UNIVERSAL:
+     - Remove padrões do navegador (margens/paddings).
+     - Garante consistência entre browsers. */
+  margin: 0;
+  padding: 0;
+
+  /* box-sizing: border-box:
+     - Faz width/height incluírem padding e border.
+     - Deixa layout MUITO mais previsível (principalmente em grid/flex). */
+  box-sizing: border-box;
+}
+
+:root {
+  /* :root = escopo global das variáveis CSS (tokens).
+     Tokens servem para:
+     - consistência visual (mesma cor/tamanho em todo lugar),
+     - manutenção (muda 1 vez e reflete no site),
+     - facilitar temas (dark/light), etc. */
+
+  /* PINK (paleta de rosa)
+     Ideia: ter variações (light/base/dark/low) para usar em:
+     - destaque, hover, sombra, fundo, contraste. */
+  --pink-light: #C59DD2;
+  --pink-base: #9547A5;
+  --pink-dark: #7D298A;
+  --pink-low: #3F0F41;
+
+  /* BLUE (paleta de azul) */
+  --blue-light: #73B6D2;
+  --blue-base: #358BB9;
+  --blue-mid: #2374A4;
+  --blue-dark: #144A72;
+  --blue-low: #08233C;
+
+  /* SHAPE (cores “estruturais”/superfícies)
+     Normalmente são usadas para:
+     - background do site,
+     - cards/inputs,
+     - bordas e separadores,
+     - estados de hover. */
+  --shape-stroke: #002347;      /* bordas/divisórias */
+  --shape-hover: #001933;       /* fundo em hover (ex.: botões/cards) */
+  --shape-base: #000F1F;        /* superfície base (cards) */
+  --shape-background: #00050A;  /* fundo geral da página (bem escuro) */
+
+  /* TEXT (cores de texto)
+     Aqui você separa:
+     - título (mais claro),
+     - corpo,
+     - label (menos destaque). */
+  --text-title: #F8FBFB;
+  --text-body: #E2E7E9;
+  --text-label: #BAC6C9;
+
+  /* FONT (tipografia como tokens)
+     Você define a família e vários "presets" de font em variáveis.
+
+     Conceito importante:
+     - a propriedade CSS "font" é um shorthand:
+       font: font-weight font-size/line-height font-family;
+
+     Você está usando tokens de font para reaproveitar estilos com consistência. */
+  --ff-rale: "Raleway", sans-serif;
+
+  /* Títulos:
+     Aqui falta line-height explícito (não é obrigatório, mas ajuda).
+     Você está usando: peso + tamanho + família. */
+  --title-lg: 700 3rem var(--ff-rale);
+  --title-md: 700 2.5rem var(--ff-rale);
+  --title-sm: 700 2rem var(--ff-rale);
+  --title-xs: 700 1rem var(--ff-rale);
+
+  /* Subtítulo:
+     Aqui você incluiu line-height: 200% (bem espaçado).
+     Isso dá uma “respiração” boa para subtítulos. */
+  --subtitle: 500 2rem/200% var(--ff-rale);
+
+  /* Body:
+     Aqui você padronizou line-height em 140% (bom para legibilidade). */
+  --body-lg: 400 1.25rem/140% var(--ff-rale);
+  --body-md: 400 1rem/140% var(--ff-rale);
+  --body-sm: 400 0.875rem/140% var(--ff-rale);
+  --body-xs: 400 0.75rem/140% var(--ff-rale);
+
+  /* Tokens “semânticos” para componentes:
+     - button, link, tag -> você garante que todos os botões/links
+       tenham o mesmo peso/tamanho. */
+  --button: 700 0.875rem var(--ff-rale);
+  --link: 500 0.875rem var(--ff-rale);
+  --tag: 700 0.625rem var(--ff-rale);
+}
+
+html {
+  /* Definir cor no html cria uma cor padrão para o texto (herança).
+     Como você também faz 'a { color: inherit }', links herdam essa cor. */
+  color: var(--text-title);
+
+  /* Fonte padrão do documento.
+     Muitos projetos definem isso no body também; aqui está ok no html. */
+  font-family: var(--ff-rale);
+}
+
+body {
+  /* position: relative:
+     - Cria um "contexto" para elementos filhos com position: absolute.
+     Ex.: se você tiver decorações no hero posicionadas absolutamente,
+     elas podem se referenciar ao body.
+     (Mas cuidado: se você quer que absolute se prenda a uma seção específica,
+      é melhor colocar relative naquela seção, não no body.) */
+  position: relative;
+
+  /* Centraliza o body horizontalmente quando existe max-width.
+     Isso é um padrão de "container central" */
+  margin-inline: auto;
+
+  /* Limita a largura máxima do layout (90rem = 1440px se 1rem=16px).
+     Bom para desktop widescreen não ficar “espalhado demais”. */
+  max-width: 90rem;
+
+  /* Fundo escuro global */
+  background-color: var(--shape-background);
+}
+
+a {
+  /* Links herdam a cor do elemento pai.
+     Isso mantém o design consistente e evita o azul padrão do navegador. */
+  color: inherit;
+
+  /* Remove sublinhado padrão.
+     Atenção: sem sublinhado, você precisa indicar "clicável" por
+     hover/estado/contraste (acessibilidade). */
+  text-decoration: none;
+}
+
+ul[role="list"] {
+  /* Remove bolinhas.
+     Você está removendo apenas em <ul role="list">, ou seja:
+     - listas que são "componente" (benefícios, menus) -> sem markers
+     - listas normais (sem role) -> poderiam manter markers
+     Boa separação de intenção. */
+  list-style: none;
+}

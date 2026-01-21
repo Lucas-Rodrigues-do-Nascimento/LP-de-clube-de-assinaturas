@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<!--
+  <!DOCTYPE html> ativa o "modo padrão" (standards mode) no navegador.
+  Sem isso, alguns browsers podem entrar em "quirks mode" e quebrar CSS/layout.
+-->
+<html lang="pt-BR">
+<!--
+  <html> é o elemento raiz do documento.
+  lang="pt-BR" ajuda:
+  - leitores de tela (pronúncia correta),
+  - tradução automática,
+  - SEO.
+-->
+
+<head>
+  <!--
+    <head> contém metadados e recursos (CSS, fontes, título, etc.).
+    Nada daqui aparece “como conteúdo” na página (exceto o <title> na aba).
+  -->
+  <meta charset="UTF-8">
+  <!--
+    charset UTF-8 permite acentos e caracteres especiais corretamente.
+  -->
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!--
+    viewport é essencial para responsividade:
+    - width=device-width: usa a largura real do dispositivo
+    - initial-scale=1.0: zoom inicial padrão
+  -->
+
+  <title>Encantos Literários | Clube de Assinatura</title>
+  <!--
+    <title> aparece na aba do navegador e influencia SEO.
+  -->
+
+  <!-- ESTILO -->
+  <link rel="stylesheet" href="styles/index.css">
+  <!--
+    <link rel="stylesheet"> carrega um CSS externo.
+    O caminho é relativo ao index.html (na raiz):
+    styles/index.css
+
+    Boas práticas:
+    - manter CSS antes do conteúdo ajuda a evitar "flash" sem estilo.
+    - se você usa @import dentro do index.css, a ordem ainda importa.
+  -->
+
+  <!-- FONTE -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!--
+    preconnect tenta antecipar a conexão com o servidor de fontes.
+    Isso pode melhorar desempenho (menos tempo de handshake/SSL/DNS).
+
+    crossorigin no fonts.gstatic é recomendado para carregar fontes corretamente via CORS.
+  -->
+
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@100..900&display=swap" rel="stylesheet">
+  <!--
+    Importa a fonte Raleway com variação de pesos 100..900.
+    display=swap: renderiza o texto com fonte fallback primeiro e troca depois (melhor UX).
+  -->
+</head>
+
+<body>
+  <!--
+    <body> contém todo conteúdo visível/interativo.
+  -->
+
+  <nav>
+    <!--
+      <nav> é semântico: indica um bloco de navegação.
+      Ideal para menus, links principais do site.
+
+      Dica: se isso é o "topo do site", muita gente usa:
+      <header> ... <nav> ... </nav> </header>
+      Mas <nav> sozinho também funciona.
+    -->
+
+    <picture>
+      <!--
+        <picture> permite “direção de arte” (trocar imagem dependendo de media query).
+        É diferente de apenas redimensionar: aqui você troca o arquivo.
+      -->
+
+      <source media="(max-width: 500px)" srcset="assets/images/logo-symbol.svg">
+      <!--
+        <source> define uma opção de imagem.
+        media="(max-width: 500px)" -> quando a tela for <= 500px, use o srcset abaixo.
+        srcset aqui aponta para o logo símbolo (menor e mais adequado para mobile).
+      -->
+
+      <img src="assets/images/logo-horizontal.svg" alt="Logo">
+      <!--
+        <img> é o fallback: se a condição do <source> não bater, ou se o browser ignorar <picture>.
+        alt="Logo": texto alternativo (acessibilidade e SEO).
+        Sugestão: usar alt mais descritivo, ex.: alt="Encantos Literários".
+      -->
+    </picture>
+
+    <a href="#"><span>Assinar</span></a>
+    <!--
+      <a> é um link (navegação).
+      href="#" volta ao topo e não leva a uma seção específica.
+
+      Se a intenção é rolar para uma área, use um id:
+      href="#prices" e coloque id="prices" na seção de planos.
+
+      Se a intenção é abrir checkout, use URL real.
+
+      <span> aqui serve só para estilização (não é necessário semanticamente).
+      Você poderia fazer: <a href="#">Assinar</a> e estilizar o <a>.
+    -->
+  </nav>
+
+  <header>
+    <!--
+      <header> representa o cabeçalho/introdução de uma página ou seção.
+      Aqui está sendo usado como a área de “hero” (com título e texto).
+    -->
+
+    <section class="title">
+      <!--
+        <section> agrupa um conteúdo temático.
+        Boa prática: geralmente uma <section> deve ter um título (h2/h3...) dentro,
+        mas aqui você tem h1, que é o título principal do documento. OK.
+      -->
+
+      <h1>Desperte a sua imaginação e explore novos mundos</h1>
+      <!--
+        <h1> é o título mais importante da página.
+        Regra prática: em landing pages, geralmente 1 h1 (não obrigatório, mas recomendado).
+      -->
+
+      <p>
+        Junte-se ao clube de assinatura Encantos Literários e descubra maravilhas e aventuras a cada página
+      </p>
+      <!--
+        <p> representa um parágrafo de texto.
+        Dica: se esse texto precisa de pontuação final, coloque ponto final (UX/leitura).
+      -->
+    </section>
+  </header>
+
+  <section class="header-bottom">
+    <!--
+      Essa seção parece ser o “complemento” do hero (texto + imagens decorativas).
+      "header-bottom" é nome de classe (CSS), não semântica.
+    -->
+
+    <div class="desktop-only">
+      <!--
+        <div> é um container genérico (sem significado semântico).
+        class="desktop-only" sugere que no CSS você esconde no mobile (display: none).
+      -->
+
+      <img class="img-appear spellbook" src="assets/images/mystery-opened-spellbook.png" alt="">
+      <!--
+        alt="" vazio significa "imagem decorativa".
+        Leitores de tela vão ignorar.
+        Isso é bom quando a imagem NÃO adiciona informação (apenas decoração).
+        class img-appear sugere animação/efeito de entrada.
+      -->
+
+      <p>
+        <span>Receba todo mês um </span>
+        <strong>livro surpresa </strong>
+        <span>do seu tema favorito, acompanhado de </span>
+        <strong>brindes exclusivos </strong>
+        <span>que tornarão a sua experiência literária </span>
+        <strong>encantadora</strong>
+      </p>
+      <!--
+        <strong> dá ênfase IMPORTANTE (semântica) e normalmente fica em negrito.
+        Isso é melhor do que <b> para significado.
+
+        <span> é inline genérico, usado aqui para controlar estilo/quebras/animação.
+        Se não houver estilo específico, você pode simplificar e deixar texto direto.
+      -->
+
+      <img class="img-appear ouija" src="assets/images/mystery-ouija-planchette.png" alt="">
+      <img class="img-appear crystal" src="assets/images/mystery-crystal-ball.png" alt="">
+      <!--
+        alt="" mantém como decorativo.
+        Se algum desses elementos for “conteúdo” (ex.: produto do kit), aí o alt deveria descrever.
+      -->
+    </div>
+
+    <div class="mobile-only grid">
+      <!--
+        Versão mobile do mesmo conteúdo. class grid sugere layout com CSS Grid.
+        A lógica "desktop-only" + "mobile-only" é comum.
+
+        Observação importante (conceito):
+        - Você está DUPLICANDO conteúdo (texto e imagens) para mobile/desktop.
+          Isso facilita layout, mas pode:
+          a) aumentar manutenção (alterar texto duas vezes),
+          b) afetar SEO/assistivas se o CSS não esconder corretamente,
+          c) duplicar downloads de imagens se não estiver bem controlado.
+      -->
+
+      <img src="./assets/images/mystery-opened-spellbook.png" alt="">
+      <!--
+        Aqui você usou "./assets/..." e acima "assets/...".
+        Ambos funcionam em geral (./ é o “diretório atual”), mas padronizar ajuda.
+      -->
+
+      <p>
+        Receba todo mês um livro surpresa do seu tema favorito, acompanhado de brindes exclusivos que tornarão a
+        sua experiência literária ainda mais encantadora.
+      </p>
+
+      <img src="./assets/images/mystery-ouija-planchette.png" alt="">
+      <img src="./assets/images/mystery-crystal-ball.png" alt="">
+    </div>
+  </section>
+
+  <section class="kit">
+    <!--
+      Seção do “kit do mês”.
+      O ideal é ter um título h2 (você tem) -> ótimo para semântica.
+    -->
+
+    <div class="kit-title flex items-center">
+      <!--
+        Aqui você usa classes utilitárias: flex, items-center (estilo Tailwind-like).
+        Isso sugere que seu CSS tem util classes para display:flex e alinhamento.
+      -->
+
+      <div class="flex items-center">
+        <img src="assets/icons/star-pink-blur.svg" alt="">
+        <h2>Conheça o kit mensal</h2>
+        <img src="assets/icons/star-pink-blur.svg" alt="">
+        <!--
+          As estrelas provavelmente decorativas: alt="" seria mais adequado
+          para não poluir leitores de tela (se forem decoração mesmo).
+        -->
+      </div>
+
+      <p>Recebe uma caixa surpresa todos os meses</p>
+    </div>
+
+    <div class="product flex items-center">
+      <!--
+        “product” parece ser o palco onde o livro + itens + setas + labels ficam posicionados.
+        Se isso é um componente visual central, ok usar div.
+      -->
+
+      <div class="glow"></div>
+      <!--
+        Glow provavelmente é um efeito visual (halo/sombra) feito com CSS.
+        Div vazia é comum para efeitos. Se for decorativo, poderia ter aria-hidden="true".
+      -->
+
+      <img src="assets/images/sarah-geston-book.png" alt="">
+      <img src="assets/images/bookmark-purple.png" alt="">
+      <img src="assets/images/bookmark-yellow.png" alt="">
+      <img src="assets/images/pin.png" alt="">
+      <!--
+        Aqui são imagens de itens do kit.
+        Se esses itens são informação (não apenas decoração), use alt descritivo:
+        alt="Livro do kit do mês", alt="Marca páginas roxo", etc.
+      -->
+
+      <img src="assets/images/seta-1.svg" alt="">
+      <img src="assets/images/seta-2.svg" alt="">
+      <img src="assets/images/seta-3.svg" alt="">
+      <!--
+        Setas/linhas: decorativas. alt="" (vazio) seria mais apropriado.
+      -->
+
+      <span>Broche exclusivo</span>
+      <span>Marca páginas temático</span>
+      <span>Livro em capa dura</span>
+      <!--
+        <span> é texto inline genérico.
+        Como são “labels” visuais, funciona.
+        Conceito: se isso fosse uma lista de itens, semanticamente seria melhor um <ul><li>.
+        Mas como aqui parece ser texto posicionado no layout com setas, span é aceitável.
+      -->
+    </div>
+  </section>
+
+  <section class="prices">
+    <!--
+      Seção de preços/planos.
+      Legal ter h2.
+      Observação: o texto está “Assinatura Encantos Literários” usando <br>.
+      <br> é quebra de linha. Use quando a quebra for intencional no design.
+    -->
+
+    <h2>Assinatura <br> Encantos Literários</h2>
+
+    <div class="cards flex">
+      <!--
+        Container dos cards. flex sugere layout horizontal.
+      -->
+
+      <div class="card">
+        <!--
+          Card 1: Mensal.
+          Dica semântica: para cards que são “unidades de conteúdo”, pode usar <article>.
+        -->
+
+        <span>Mensal</span>
+
+        <img src="assets/icons/star.svg" alt="" class="s1 desktop-only">
+        <img src="assets/icons/star.svg" alt="" class="s2 desktop-only">
+        <!--
+          Estrelas decorativas: alt="" ok.
+          classes s1/s2 provavelmente posicionam as estrelas com CSS absoluto.
+        -->
+
+        <h3>R$59,90<small>/mês</small></h3>
+        <!--
+          <h3> aqui é o título do plano/preço em destaque.
+          <small> indica texto “menor” (semântica leve), geralmente usado para complemento.
+        -->
+
+        <span>R$ 718,90 por ano</span>
+
+        <ul role="list">
+          <!--
+            <ul> lista não ordenada (bullets).
+            role="list" é usado às vezes para corrigir estilos/semântica quando CSS remove markers,
+            mas em geral <ul> já é lista. Não é obrigatório aqui, mas não atrapalha.
+          -->
+          <li><img src="assets/icons/blue-star.svg" alt=""> Kit mensal com livro temático</li>
+          <li><img src="assets/icons/blue-star.svg" alt="">Broche e marca páginas exclusivo</li>
+          <li><img src="assets/icons/blue-star.svg" alt="">Acesso à comunidade literária</li>
+          <!--
+            Cada <li> é um item da lista.
+            A estrela é decorativa: alt="" seria melhor.
+          -->
+        </ul>
+
+        <a href="#">Assinar mensal</a>
+        <!--
+          CTA do card.
+          Mesma observação: href="#" não leva a lugar específico.
+          Poderia ser um link real ou uma âncora para checkout.
+        -->
+      </div>
+
+      <div class="card">
+        <!-- Card 2: Semestral -->
+
+        <img src="assets/images/Bunny.png" alt="" class="desktop-only">
+        <!-- Decorativo (alt vazio ok) -->
+
+        <div class="flex items-center">
+          <span>Semestral</span>
+          <strong>Popular</strong>
+          <!--
+            <strong> aqui marca destaque do texto “Popular”.
+            Se for um selo visual, também pode virar um elemento com classe tipo .badge.
+          -->
+        </div>
+
+        <h3>R$52,90<small>/mês</small></h3>
+        <span>R$634,80 por ano</span>
+
+        <ul role="list">
+          <li><img src="assets/icons/star.svg" alt="">Kit mensal com livro temático</li>
+          <li><img src="assets/icons/star.svg" alt="">Broche e marca páginas exclusivo</li>
+          <li><img src="assets/icons/star.svg" alt="">Acesso à comunidade literária</li>
+          <li><img src="assets/icons/star.svg" alt="">Membro premium do clube</li>
+        </ul>
+
+        <a href="#">Assinar semestral</a>
+      </div>
+
+      <div class="card">
+        <!-- Card 3: Anual -->
+
+        <span>Anual</span>
+        <h3>R$48,90<small>/mês</small></h3>
+        <span>R$586,80 por ano</span>
+
+        <ul role="list">
+          <li><img src="assets/icons/blue-star.svg" alt="">Kit mensal com livro temático</li>
+          <li><img src="assets/icons/blue-star.svg" alt="">Broche e marca páginas exclusivo</li>
+          <li><img src="assets/icons/blue-star.svg" alt="">Acesso à comunidade literária</li>
+          <li><img src="assets/icons/blue-star.svg" alt="">Membro premium do clube</li>
+          <li><img src="assets/icons/blue-star.svg" alt="">Planner anual de leituras</li>
+        </ul>
+
+        <a href="#">Assinar anual</a>
+
+        <img src="assets/icons/star.svg" alt="" class="s3 desktop-only">
+        <img src="assets/icons/star.svg" alt="" class="s4 desktop-only">
+      </div>
+    </div>
+  </section>
+
+  <footer class="grid">
+    <!--
+      <footer> é o rodapé da página.
+      Conteúdo típico: marca, redes sociais, links úteis, termos.
+    -->
+
+    <div class="left grid">
+      <img src="assets/images/logo-horizontal.svg" alt="">
+      <!--
+        Logo no rodapé. Se for decorativo, alt="".
+        Se for identificação/branding, alt="Encantos Literários".
+      -->
+
+      <div class="social-icons flex">
+        <!--
+          Container dos links sociais.
+          Conceito: isso é navegação secundária -> poderia ser <nav aria-label="Redes sociais">.
+        -->
+
+        <a href="#">
+          <!--
+            Link clicável.
+            Aqui o conteúdo do link é um SVG inline (ótimo para controle de cor/hover).
+            Mas faltam atributos de acessibilidade: aria-label="Instagram", etc.
+          -->
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="..." fill="#358BB9" />
+          </svg>
+        </a>
+
+        <a href="#">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="..." fill="#358BB9" />
+          </svg>
+        </a>
+
+        <a href="#">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="..." fill="#358BB9" />
+          </svg>
+        </a>
+
+        <a href="#">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="..." fill="#358BB9" />
+          </svg>
+        </a>
+
+        <a href="#">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="..." fill="#358BB9" />
+          </svg>
+        </a>
+
+        <a href="#">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="..." fill="#358BB9" />
+          </svg>
+        </a>
+
+        <!--
+          Todos esses <a> deveriam ter:
+          aria-label="Instagram" / "X" / "Facebook" / "Discord" / "WhatsApp" / "E-mail"
+          para leitores de tela entenderem o destino.
+        -->
+      </div>
+    </div>
+
+    <div class="right grid">
+      <!--
+        Área de links de navegação do rodapé.
+        Como são grupos de links, semanticamente isso é um <nav>.
+      -->
+
+      <div>
+        <h4>Conteúdos</h4>
+        <!-- h4 indica subtítulo dentro do rodapé -->
+
+        <ul role="list" class="grid">
+          <li><a href="#">Kits passados</a></li>
+          <li><a href="#">Grupo de membros</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Ajuda</h4>
+
+        <ul role="list" class="grid">
+          <li><a href="#">Central de ajuda</a></li>
+          <li><a href="#">Regulamentos</a></li>
+          <li><a href="#">Suporte</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>

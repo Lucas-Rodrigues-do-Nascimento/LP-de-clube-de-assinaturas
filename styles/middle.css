@@ -1,0 +1,436 @@
+/* =========================================================
+   CSS — SEÇÃO .kit (TÍTULO + PRODUTO COM ITENS “EXPLODINDO” NO HOVER)
+   =========================================================
+   ✅ Objetivo do bloco:
+   - Montar a seção “Conheça o kit mensal”
+   - Posicionar imagens e textos (setas + labels) com position:absolute
+   - No desktop: ao passar o mouse no livro principal (sarah), os itens “saem” para fora
+   - No mobile: layout fica estático (sem hover), com posições menores e ajustadas
+
+   ⚠️ Importante sobre SINTAXE:
+   Este código usa NESTING com "&" (ex.: & .kit-title, & img...).
+   Isso normalmente é Sass/SCSS/PostCSS. CSS puro pode não suportar sem build.
+   ========================================================= */
+
+   .kit {
+    /* Aqui você está abrindo o escopo da seção inteira do kit.
+       Tudo que estiver dentro vira ".kit ..." (por nesting). */
+  
+    & .kit-title {
+      /* Container do título do kit (h2 + p + estrelas etc.) */
+  
+      /* Se .kit-title estiver com display:flex via classe .flex,
+         isso coloca os itens em coluna (um embaixo do outro). */
+      flex-direction: column;
+  
+      /* Espaço grande abaixo do bloco do título
+         (abre área para a composição das imagens do produto). */
+      margin-bottom: 13.875rem;
+  
+      & div > h2 {
+        /* Seleciona h2 que é filho direto de uma div dentro de .kit-title.
+           Útil se você quer evitar atingir outros h2 que não estejam nessa estrutura. */
+        font: var(--title-sm);
+      }
+  
+      & p {
+        /* Subtítulo/descrição do kit */
+        color: var(--text-body);
+        font: var(--body-md);
+      }
+    }
+  
+    & .product {
+      /* Este é o “palco” onde todas as imagens e spans ficam posicionados. */
+  
+      /* Ocupa largura total disponível */
+      width: 100%;
+  
+      /* position: relative cria o CONTEXTO para os filhos absolutos.
+         Ou seja, todos os "position:absolute" daqui dentro serão medidos a partir
+         da caixa do .product (e não do body/viewport). */
+      position: relative;
+  
+      /* Fonte base da área (vai cair nos spans se eles não sobrescreverem) */
+      font: var(--body-md);
+  
+      /* Espaço grande no final para caber a composição (no desktop) */
+      margin-bottom: 40rem;
+  
+      & img[src*="sarah"] {
+        /* A imagem principal (livro). O seletor pega qualquer img cujo src contenha "sarah". */
+  
+        width: 22rem;
+        height: auto;
+  
+        /* z-index alto para ficar acima das outras imagens */
+        z-index: 10;
+  
+        /* position: relative aqui permite aplicar z-index e garantir camada acima.
+           (z-index só tem efeito em elementos posicionados ou em flex/grid items, dependendo do contexto). */
+        position: relative;
+  
+        /* drop-shadow aplica sombra baseada no contorno do PNG (diferente de box-shadow).
+           Aqui você cria um glow enorme no livro. */
+        filter: drop-shadow(0px 0px 25rem var(--pink-base));
+      }
+  
+      & img:not([src*="sarah"]),
+      span {
+        /* Este seletor aplica a:
+           1) Todas as imagens EXCETO a "sarah"
+           2) Todos os spans dentro de .product
+  
+           Conceito:
+           - Esses elementos vão ficar "por cima" do palco e podem ser movidos com transform.
+           - Como são absolute, eles não ocupam espaço no layout e podem sobrepor livremente. */
+  
+        position: absolute;
+  
+        /* Camada base (abaixo da sarah, porque ela tem z-index 10) */
+        z-index: 1;
+  
+        /* transition prepara animação suave quando você muda transform/opacity.
+           - transform 0.5s: movimentação
+           - opacity 0.3s: aparecer/desaparecer */
+        transition: transform 0.5s ease-out, opacity 0.3s;
+  
+        /* Opacidade inicial (você mantém tudo visível por padrão no desktop) */
+        opacity: 1;
+      }
+  
+      /* =========================================================
+         POSIÇÃO INICIAL (desktop)
+         - Aqui você “empilha” os itens em uma posição base.
+         - Eles vão se mover no hover do livro principal.
+         ========================================================= */
+  
+      & img[src*="yellow"] {
+        /* Marca-páginas amarelo (ex.: bookmark-yellow) */
+        width: 10.75rem;
+  
+        /* Sem rotação no estado inicial */
+        transform: rotate(0);
+  
+        /* Posicionamento absoluto dentro de .product (que é relative) */
+        left: 40rem;
+        top: 0rem;
+  
+        /* Z-index maior que o roxo para ficar “em cima” */
+        z-index: 3;
+      }
+  
+      & img[src*="purple"] {
+        /* Marca-páginas roxo */
+        width: 10.75rem;
+        transform: rotate(0);
+  
+        /* Mesma posição do amarelo para parecer “empilhado” atrás */
+        left: 40rem;
+        top: 0rem;
+  
+        z-index: 2;
+      }
+  
+      & img[src*="pin"] {
+        /* Broche/pin */
+        width: 13.875rem;
+        transform: rotate(0);
+  
+        left: 34rem;
+        top: 15rem;
+      }
+  
+      & img[src*="seta-1"] {
+        /* Seta que aponta para um item específico */
+        left: 34rem;
+        top: 0rem;
+      }
+  
+      & img[src*="seta-2"] {
+        left: 34rem;
+        top: 10rem;
+      }
+  
+      & img[src*="seta-3"] {
+        left: 40rem;
+        top: 19rem;
+      }
+  
+      /* Atenção importante (conceito): nth-child(9/10/11)
+         nth-child depende da ORDEM EXATA dos filhos dentro do HTML (.product).
+         Se você inserir/remover um elemento antes, tudo muda.
+  
+         Aqui seus spans (labels) são posicionados assim:
+         - span 9, 10, 11: são “os três labels” na ordem do HTML
+           (considerando que os filhos anteriores são imagens e divs). */
+  
+      & span:nth-child(9) {
+        left: 34rem;
+        top: 10rem;
+      }
+  
+      & span:nth-child(10) {
+        left: 39rem;
+        top: 28rem;
+      }
+  
+      & span:nth-child(11) {
+        left: 34rem;
+        top: 0rem;
+      }
+  
+      /* =========================================================
+         POSIÇÃO FINAL (desktop) — ANIMAÇÃO NO HOVER DO LIVRO
+         =========================================================
+         Seletor-chave: img[src*="sarah"]:hover ~ ...
+         - ":hover" aplica quando o usuário passa o mouse no livro principal
+         - "~" (general sibling combinator) seleciona os “irmãos seguintes”:
+           isto é, elementos que vêm DEPOIS do livro no HTML, dentro do mesmo pai.
+  
+         Requisito estrutural:
+         ✅ Para isso funcionar, no HTML o <img sarah> precisa aparecer ANTES
+            dos outros itens (yellow/purple/pin/setas/spans) dentro de .product.
+         Se mudar a ordem, o "~" pode parar de funcionar.
+         ========================================================= */
+  
+      & img[src*="sarah"]:hover ~ img[src*="yellow"] {
+        /* Você mantém opacity 1 (já é 1), mas reforça para garantir visibilidade */
+        opacity: 1;
+  
+        /* Aqui você troca a transição (0.3s) para o hover desse item.
+           Observação: você também aplica animation (bounce). */
+        transition: transform 0.3s ease-out;
+  
+        /* Animação adicional (bounce) com:
+           - duração: 0.4s
+           - easing: ease-out
+           - delay: 0.3s
+           - forwards: mantém o último frame ao terminar */
+        animation: bounce-effect-yellow 0.4s ease-out 0.3s forwards;
+  
+        /* Movimento final: desloca e gira levemente */
+        transform: translate(7.9rem, -5.5rem) rotate(12deg);
+      }
+  
+      & img[src*="sarah"]:hover ~ img[src*="purple"] {
+        /* Move o roxo para outra posição e rotaciona */
+        transform: translate(14rem, 1rem) rotate(22deg);
+        opacity: 1;
+      }
+  
+      & img[src*="sarah"]:hover ~ img[src*="pin"] {
+        /* Joga o broche/pin para a esquerda e para baixo */
+        transform: translate(-16.5rem, 6.5rem) rotate(-8deg);
+        opacity: 1;
+      }
+  
+      & img[src*="sarah"]:hover ~ img[src*="seta-1"] {
+        /* Reposiciona a seta 1 para apontar ao item após a “explosão” */
+        transform: translate(-16.2rem, -2.4rem);
+        opacity: 1;
+      }
+  
+      & img[src*="sarah"]:hover ~ img[src*="seta-2"] {
+        transform: translate(-19rem, 6.5rem);
+        opacity: 1;
+      }
+  
+      & img[src*="sarah"]:hover ~ img[src*="seta-3"] {
+        transform: translate(11.7rem, 9.5rem);
+        opacity: 1;
+      }
+  
+      & img[src*="sarah"]:hover ~ span:nth-child(9) {
+        /* Labels também se movem junto com as setas para manter relação visual */
+        transform: translate(-20rem, 4.2rem);
+        opacity: 1;
+      }
+  
+      & img[src*="sarah"]:hover ~ span:nth-child(10) {
+        transform: translate(7.7rem, 11.2rem);
+        opacity: 1;
+      }
+  
+      & img[src*="sarah"]:hover ~ span:nth-child(11) {
+        transform: translate(-21rem, -5rem);
+        opacity: 1;
+      }
+  
+      /* ✅ Observação importante:
+         Você NÃO está “voltando” explicitamente para posição inicial no mouseout.
+         Mas como você só altera com :hover, quando o hover sai, o CSS volta ao estado inicial,
+         e as transitions fazem o retorno suavemente. */
+    }
+  }
+  
+  /* =========================================================
+     RESPONSIVO — MOBILE (<= 500px)
+     =========================================================
+     No mobile:
+     - você reduz o espaçamento
+     - troca para layout estático (sem hover)
+     - ajusta tamanhos e posições para caber em tela pequena
+     ========================================================= */
+  @media (width <= 500px) {
+    .kit {
+      /* Reduz o espaço final da seção toda */
+      margin-bottom: 15.563rem;
+  
+      & .kit-title {
+        flex-direction: column;
+        margin-bottom: 7.361rem;
+  
+        & img {
+          /* Ajusta tamanho das imagens decorativas do título (ex.: estrelas) */
+          height: 3rem;
+          width: 3rem;
+        }
+  
+        & div > h2 {
+          /* Aqui você não usa token pronto; define na mão:
+             700 (bold) + 1.5rem + família */
+          font: 700 1.5rem var(--ff-rale);
+        }
+  
+        & p {
+          /* Texto menor no mobile */
+          font-size: 0.875rem;
+        }
+      }
+  
+      & .product {
+        /* Remove a margem gigante porque no mobile está tudo “no lugar” */
+        margin-bottom: 0;
+  
+        & img[src*="sarah"] {
+          /* Livro menor */
+          height: 12.98rem;
+          width: auto;
+  
+          z-index: 10;
+          position: relative;
+  
+          /* Glow menor */
+          filter: drop-shadow(0px 0px 15rem var(--pink-base));
+  
+          /* IMPORTANTÍSSIMO:
+             pointer-events: none impede hover/click no livro.
+             Isso “desliga” a interação no mobile, evitando comportamento estranho em touch. */
+          pointer-events: none;
+        }
+  
+        & img:not([src*="sarah"]),
+        span {
+          position: absolute;
+  
+          /* Sem transições no mobile (tudo estático) */
+          transition: none;
+  
+          opacity: 1;
+          z-index: 1;
+        }
+  
+        /* =========================================================
+           POSIÇÃO ESTÁTICA (mobile)
+           - você define posições finais diretas
+           - substitui a necessidade de :hover
+           ========================================================= */
+  
+        & img[src*="yellow"] {
+          width: auto;
+          height: 12.98rem;
+          transform: rotate(11.72deg);
+  
+          left: 15rem;
+          top: -2.4rem;
+  
+          z-index: 3;
+        }
+  
+        & img[src*="purple"] {
+          width: auto;
+          height: 12.98rem;
+          transform: rotate(15deg);
+  
+          /* ⚠️ Possível typo: "17em" (com e) em vez de "17rem".
+             em = relativo ao font-size do elemento (pode variar).
+             rem = relativo ao font-size do root (mais previsível).
+             Se o layout ficar estranho no mobile, revise isso. */
+          left: 17em;
+          top: 0rem;
+  
+          z-index: 2;
+        }
+  
+        & img[src*="pin"] {
+          width: 4.681rem;
+          transform: rotate(-7.55deg);
+  
+          left: 2.9rem;
+          top: 10.5rem;
+        }
+  
+        & img[src*="seta-1"] {
+          width: 3.671rem;
+          left: 3rem;
+          top: -1rem;
+        }
+  
+        & img[src*="seta-2"] {
+          width: 2.2rem;
+          left: 2rem;
+          top: 9rem;
+        }
+  
+        & img[src*="seta-3"] {
+          width: 3rem;
+          left: 17.5rem;
+          top: 12.3rem;
+        }
+  
+        & span {
+          /* Labels menores no mobile para caber */
+          font-size: 0.625rem;
+        }
+  
+        /* Mesma observação: nth-child depende da ordem no HTML */
+        & span:nth-child(9) {
+          left: 1rem;
+          top: 7.5rem;
+        }
+  
+        & span:nth-child(10) {
+          left: 14.3rem;
+          top: 15.3rem;
+        }
+  
+        & span:nth-child(11) {
+          left: 1rem;
+          top: -2.5rem;
+        }
+      }
+    }
+  }
+  
+  /* =========================================================
+     DICAS DE ESTUDO / BOAS PRÁTICAS (relacionadas ao seu código)
+     =========================================================
+     1) General sibling (~):
+        - só pega elementos que vêm DEPOIS no HTML.
+        - ótimo para “acionar” animações sem JS, mas amarra a ordem dos elementos.
+  
+     2) nth-child:
+        - funciona, mas é frágil quando o HTML muda.
+        - alternativa mais robusta: dar classes nos spans:
+          .label-pin, .label-bookmark, .label-book, etc.
+  
+     3) Position absolute:
+        - excelente para “arte” e composições visuais (como esse kit).
+        - exige cuidado com responsividade (você fez isso no @media).
+  
+     4) Unidade em vs rem:
+        - rem é mais previsível no layout geral.
+        - em é útil quando você QUER que algo escale com o texto do componente.
+        - se não foi intencional, troque "17em" por "17rem".
+  ========================================================= */

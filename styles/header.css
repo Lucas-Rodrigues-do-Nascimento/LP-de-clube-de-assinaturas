@@ -1,0 +1,573 @@
+/* =========================================================
+   CSS (NAV + HEADER/HERO + HEADER-BOTTOM) — COMENTADO PARA ESTUDO
+   =========================================================
+   ✅ Objetivo: explicar o que cada propriedade faz e por quê.
+   ⚠️ Importante: este código usa NESTING com "&" (ex.: & a, &:hover).
+      - Isso é comum em Sass/SCSS ou PostCSS.
+      - CSS “puro” só suporta nesting em alguns ambientes modernos; em muitos projetos,
+        precisa de build/compilação para funcionar.
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   NAV (menu no topo, sobre o hero)
+   --------------------------------------------------------- */
+nav {
+  /* position: absolute tira o nav do fluxo normal da página.
+       Ele “flutua” por cima do layout e NÃO ocupa espaço (não empurra o conteúdo).
+       Isso é ótimo quando você quer o menu sobre uma imagem de hero. */
+  position: absolute;
+
+  /* Ancoragem do elemento: top/left com absolute posiciona no canto superior esquerdo
+       do primeiro ancestral posicionado (um pai com position != static).
+       Se não houver pai posicionado, ele referencia a página/viewport. */
+  top: 0;
+  left: 0;
+
+  /* Largura total do container de navegação */
+  width: 100%;
+
+  /* Flexbox para alinhar os itens internos (logo e botão “Assinar”) */
+  display: flex;
+
+  /* Alinha os itens verticalmente (eixo cruzado do flex) */
+  align-items: center;
+
+  /* Espaça os itens no eixo principal:
+       - logo vai para a esquerda
+       - botão vai para a direita */
+  justify-content: space-between;
+
+  /* Padding do nav (top/bottom = 3.5rem; left/right = 10rem).
+       Esse espaçamento cria “respiro” e posiciona os itens longe das bordas. */
+  padding: 3.5rem 10rem;
+
+  /* z-index define a “camada” (empilhamento).
+       Como o nav é absolute, ele pode ficar atrás do hero se não tiver z-index maior. */
+  z-index: 10;
+
+  /* NESTING: "footer & a" vira "nav a" */
+  & a {
+    /* relative cria um contexto para pseudo-elementos ::before / ::after posicionados absolutos.
+         Sem isso, o ::before pode se posicionar relativo a outro ancestral. */
+    position: relative;
+
+    /* overflow: hidden corta tudo que “transbordar” do link.
+         Isso é essencial para o efeito “bolha” (o círculo cresce, mas fica contido). */
+    overflow: hidden;
+
+    /* font: var(--button) usa o token tipográfico definido no :root.
+         Geralmente é algo como "700 0.875rem Raleway". */
+    font: var(--button);
+
+    /* Aumenta a área clicável (usabilidade + acessibilidade) */
+    padding: 0.75rem 1.25rem;
+
+    /* Fundo do botão/link */
+    background-color: var(--pink-dark);
+
+    /* Arredondamento do botão */
+    border-radius: .5rem;
+
+    & span {
+      /* O texto do botão fica acima do efeito animado (z-index maior). */
+      position: relative;
+      z-index: 1;
+    }
+
+    &::before {
+      /* Pseudo-elemento: cria um “círculo” que cresce no hover.
+           Ele fica por baixo do texto e por cima do background original. */
+      content: "";
+
+      /* Absoluto para posicionar no centro do <a> */
+      position: absolute;
+
+      /* Centro do elemento */
+      top: 50%;
+      left: 50%;
+
+      /* Tamanho inicial do círculo */
+      width: 10px;
+      height: 10px;
+
+      /* Cor do efeito */
+      background-color: var(--pink-base);
+
+      /* Círculo perfeito */
+      border-radius: 100%;
+
+      /* transform combina:
+           - translate(-50%, -50%): centraliza o círculo exatamente no meio do link
+           - scale(0): “some” com escala zero */
+      transform: translate(-50%, -50%) scale(0);
+
+      /* Transições:
+           - transform: crescimento suave
+           - opacity: aparecer/desaparecer suave */
+      transition: transform .7s ease-in-out, opacity 1s ease-in-out;
+
+      /* Invisível inicialmente */
+      opacity: 0;
+
+      /* A bolha precisa ficar atrás do texto (span z-index:1) */
+      z-index: 0;
+    }
+
+    &:hover::before {
+      /* No hover, a bolha cresce.
+           scale(10) => fica bem maior que o botão, preenchendo o fundo.
+           (Conceito: quanto maior o scale, mais “rápido” cobre toda a área.) */
+      transform: translate(-50%, -50%) scale(10);
+
+      /* Torna visível */
+      opacity: 1;
+    }
+
+    /* ✅ Dica de acessibilidade (não está no seu código):
+         Para teclado, adicione foco visível:
+         &:focus-visible { outline: 2px solid var(--blue-light); outline-offset: 4px; } */
+  }
+}
+
+/* ---------------------------------------------------------
+     HEADER (HERO) — fundo + animações de entrada
+     --------------------------------------------------------- */
+header {
+  /* Header ocupa toda a largura disponível */
+  width: 100%;
+
+  /* Altura fixa do hero.
+       ⚠️ Alturas fixas podem ficar grandes demais em telas pequenas; você corrigiu no media query. */
+  height: 59.25rem;
+
+  /* Background com shorthand:
+       - url(...): imagem
+       - no-repeat: não repete
+       - center: centraliza
+       - /cover: cobre toda a área (pode cortar as bordas para manter proporção) */
+  background: url(/assets/images/hero-background.png) no-repeat center/cover;
+
+  /* Estado inicial: invisível (para animação fade-in) */
+  opacity: 0;
+
+  /* Aplica animação:
+       - fadeIn: keyframes definidos abaixo
+       - 3s: duração
+       - ease-in-out: acelera e desacelera
+       - forwards: mantém o estado final (opacity:1) depois de terminar */
+  animation: fadeIn 3s ease-in-out forwards;
+
+  & .title {
+    /* Centraliza texto dentro da área do hero */
+    text-align: center;
+
+    & h1 {
+      /* Token do título (peso/tamanho/família) */
+      font: var(--title-lg);
+
+      /* Limita largura do texto para não virar uma “linha gigante” (melhor legibilidade) */
+      max-width: 41rem;
+
+      /* Centraliza o bloco horizontalmente (quando existe max-width) */
+      margin-inline: auto;
+
+      /* Espaço abaixo do h1 */
+      margin-bottom: 2rem;
+
+      /* Empurra o título para baixo dentro do hero.
+           Esse padding-top funciona como posicionamento vertical “simples”. */
+      padding-top: 17.375rem;
+
+      /* Estado inicial para a animação fadeInUp */
+      opacity: 0;
+
+      /* Começa levemente “abaixo” e sobe até o lugar */
+      transform: translateY(20px);
+
+      /* Animação com delay:
+           - duração: 1.5s
+           - delay: 0.5s (começa depois do fade do header iniciar)
+           - forwards: mantém final (opacity 1, translateY 0) */
+      animation: fadeInUp 1.5s .5s ease-in-out forwards;
+    }
+
+    & p {
+      /* Estilo do parágrafo do hero */
+      font: var(--body-lg);
+      color: var(--text-body);
+
+      /* Limita largura para leitura confortável */
+      max-width: 35.5rem;
+      margin-inline: auto;
+
+      /* Estado inicial da animação */
+      opacity: 0;
+      transform: translateY(20px);
+
+      /* Aqui você aplicou animation e depois delay separado.
+           Funciona igual a: animation: fadeInUp 1s 1s ease-in-out forwards; */
+      animation: fadeInUp 1s ease-in-out forwards;
+      animation-delay: 1s;
+    }
+  }
+}
+
+/* ---------------------------------------------------------
+     KEYFRAMES (definição das animações)
+     --------------------------------------------------------- */
+
+/* Fade-in: altera apenas opacidade */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Fade + subida: opacidade sobe e o elemento “entra” de baixo para cima */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------------------------------------------------------
+     HEADER-BOTTOM — coreografia por hover (desktop)
+     --------------------------------------------------------- */
+.header-bottom {
+  /* relative permite que elementos absolutos internos usem esta seção como referência */
+  position: relative;
+
+  /* Limita a largura total (container) */
+  max-width: 75rem;
+
+  /* Centraliza container */
+  margin-inline: auto;
+
+  /* Centraliza texto */
+  text-align: center;
+
+  /* Espaçamento acima e abaixo.
+       O “20rem” embaixo cria uma distância grande até a próxima seção. */
+  margin-block: 6rem 20rem;
+
+  & .desktop-only {
+    & .img-appear {
+      /* pointer-events: auto garante que a imagem receba eventos do mouse (hover/click).
+           OBS: auto já é o padrão; aqui serve como “garantia explícita”. */
+      pointer-events: auto;
+
+      /* Estado inicial: oculto */
+      opacity: 0;
+
+      /* scale(0): “some” (escala zero). */
+      transform: scale(0);
+
+      /* Transições:
+           - transform mais rápida (0.3s) para dar “pop”
+           - opacity mais lenta (0.5s) para suavidade */
+      transition: transform 0.3s ease-in-out, opacity 0.5s ease;
+    }
+
+    & img[src*="spellbook"] {
+      /* Tamanho do item */
+      width: 5.5rem;
+      height: 5.5rem;
+
+      /* ⚠️ Atenção de conceito:
+           Aqui você define transform: rotate(20deg).
+           Isso SOBRESCREVE o transform: scale(0) definido em .img-appear,
+           porque transform não “acumula” entre seletores — a última regra ganha.
+           Você compensou isso nos hovers definindo rotate(...) scale(1). */
+      transform: rotate(20deg);
+    }
+
+    & img[src*="ouija"] {
+      /* Elemento posicionado dentro do container (absolute) */
+      position: absolute;
+
+      /* bottom negativo “desce” além do limite do container */
+      bottom: -5rem;
+
+      left: 2.5rem;
+
+      /* Tamanho */
+      width: 5rem;
+      height: 5rem;
+
+      /* Rotação inicial */
+      transform: rotate(100deg);
+    }
+
+    & img[src*="crystal"] {
+      position: absolute;
+      bottom: -5rem;
+      right: 1.5rem;
+
+      width: 4.5rem;
+      height: 4.5rem;
+
+      transform: rotate(-20deg);
+    }
+
+    /* -----------------------------------------------------
+         APARECER EM SEQUÊNCIA (hover no container desktop-only)
+         ----------------------------------------------------- */
+    &:hover .spellbook {
+      /* Faz aparecer */
+      opacity: 1;
+
+      /* Define transform completo (rotate + scale) para não depender de soma */
+      transform: rotate(20deg) scale(1);
+
+      /* Delay cria efeito “coreografado” (entra primeiro) */
+      transition-delay: .2s;
+    }
+
+    &:hover .ouija {
+      opacity: 1;
+      transform: rotate(100deg) scale(1);
+      transition-delay: .6s;
+      /* entra depois */
+    }
+
+    &:hover .crystal {
+      opacity: 1;
+      transform: rotate(-20deg) scale(1);
+      transition-delay: 1s;
+      /* entra por último */
+    }
+
+    /* -----------------------------------------------------
+         HOVER INDIVIDUAL (quando passa o mouse em cima do item)
+         ----------------------------------------------------- */
+    & .spellbook:hover {
+      /* “Pop” no item individual:
+           - aumenta escala para 1.1
+           - muda levemente a rotação */
+      transform: rotate(30deg) scale(1.1);
+
+      /* Remove atraso para resposta imediata */
+      transition-delay: 0s;
+    }
+
+    & .ouija:hover {
+      transform: rotate(110deg) scale(1.1);
+      transition-delay: 0s;
+    }
+
+    & .crystal:hover {
+      transform: rotate(-3deg) scale(1.1);
+      transition-delay: 0s;
+    }
+
+    /* -----------------------------------------------------
+         TEXTO COM DESTAQUE PROGRESSIVO
+         ----------------------------------------------------- */
+    & p>* {
+      /* Seleciona TODOS os filhos diretos do <p>.
+           No seu HTML, são spans e strongs.
+  
+           Conceito:
+           p > * é útil quando você quer estilizar fragmentos do texto sem repetir classes. */
+      font: var(--subtitle);
+      color: var(--text-body);
+
+      /* Por padrão, “apagado” */
+      opacity: 0.5;
+
+      /* Transição suave de opacidade e cor */
+      transition: opacity 200ms ease, color 200ms ease;
+
+      /* padding-block grande dá espaço vertical no texto.
+           Isso aumenta bastante a altura do bloco de texto. */
+      padding-block: 5rem;
+    }
+
+    /* Grupo 1: primeiro span e primeiro strong
+         nth-child(1) e nth-child(2) se referem à ordem dos filhos do <p> */
+    &:hover p> :nth-child(1),
+    &:hover p> :nth-child(2) {
+      opacity: 1;
+      transition-delay: 0.2s;
+    }
+
+    /* Destaca a palavra forte do grupo 1 em azul */
+    &:hover p> :nth-child(2) {
+      color: var(--blue-light);
+    }
+
+    /* Grupo 2 */
+    &:hover p> :nth-child(3),
+    &:hover p> :nth-child(4) {
+      opacity: 1;
+      transition-delay: 0.6s;
+    }
+
+    &:hover p> :nth-child(4) {
+      color: var(--blue-light);
+    }
+
+    /* Grupo 3 */
+    &:hover p> :nth-child(5),
+    &:hover p> :nth-child(6) {
+      opacity: 1;
+      transition-delay: 1s;
+    }
+
+    &:hover p> :nth-child(6) {
+      color: var(--blue-light);
+    }
+
+    /* ✅ Conceito-chave:
+         Você sincronizou o texto com as imagens usando os mesmos delays:
+         - .2s (spellbook / grupo 1)
+         - .6s (ouija / grupo 2)
+         - 1s  (crystal / grupo 3)
+         Isso cria uma narrativa visual sem JavaScript. */
+  }
+
+  & .mobile-only {
+    /* No desktop, esconde o layout mobile */
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------
+     RESPONSIVIDADE — MOBILE (<= 500px)
+     --------------------------------------------------------- */
+@media (width <=500px) {
+
+  nav {
+    /* Mantém centralização do nav */
+    margin-inline: auto;
+
+    /* Garante logo e CTA afastados */
+    justify-content: space-between;
+
+    /* Padding menor em telas pequenas */
+    padding: 1.5rem;
+  }
+
+  header {
+    /* Hero mais baixo no mobile */
+    height: 34rem;
+
+    /* Padding interno do hero (ajuda o texto não grudar nas bordas) */
+    padding: 1.5rem;
+
+    /* Remove padding inferior extra (caso existisse) */
+    padding-bottom: 0;
+
+    & .title {
+      & h1 {
+        /* Menos espaço antes do título */
+        padding-top: 7.25rem;
+
+        /* Define tamanho manual (poderia usar token também) */
+        font-size: 1.75rem;
+      }
+
+      & p {
+        font-size: 0.85rem;
+      }
+    }
+  }
+
+  .header-bottom {
+    /* Menos espaço abaixo no mobile */
+    margin-block: 6rem 11.5rem;
+
+    & .desktop-only {
+      /* No mobile não tem hover “real”, então escondemos a versão desktop */
+      display: none;
+    }
+
+    & .mobile-only {
+      /* Versão mobile aparece como grid */
+      position: relative;
+      display: grid;
+
+      /* Centraliza conteúdo */
+      justify-content: center;
+
+      /* Respiro lateral */
+      padding-inline: 1.5rem;
+
+      & img {
+        /* Tamanho padrão dos ícones/imagens decorativas no mobile */
+        height: 2.5rem;
+
+        /* Mantém formato quadrado (largura ajusta automaticamente) */
+        aspect-ratio: 1;
+      }
+
+      & img[src*="book"] {
+        /* Posicionamento absoluto para decoração */
+        position: absolute;
+        top: -3.1rem;
+        right: 5rem;
+        transform: rotate(15deg);
+      }
+
+      & img[src*="crystal"] {
+        position: absolute;
+        bottom: -2.7rem;
+        right: 1.75rem;
+        transform: rotate(15deg);
+      }
+
+      & p {
+        text-align: center;
+
+        /* Usa token de body */
+        font: var(--body-md);
+
+        /* Sobrescreve peso caso o token não seja 500 */
+        font-weight: 500;
+
+        color: var(--text-body);
+      }
+
+      & img[src*="planchette"] {
+        /* Ajuste específico do planchette (tamanho e posição) */
+        height: 2rem;
+        aspect-ratio: 1;
+        position: absolute;
+        left: 1.4rem;
+        top: 5rem;
+        transform: rotate(-30deg);
+      }
+    }
+  }
+}
+
+/* =========================================================
+     DICAS FINAIS (para estudo — comentários úteis)
+     =========================================================
+     1) transform não soma:
+        - se você define transform em dois lugares diferentes, a última regra substitui.
+        - por isso você colocou rotate(...) scale(...) juntos nos hovers.
+  
+     2) absolute no nav:
+        - bom para sobrepor o hero.
+        - se você quiser menu fixo ao rolar, use position: fixed;
+        - se quiser “colar” apenas ao chegar no topo, use position: sticky; top: 0;
+  
+     3) hover x mobile:
+        - no touch, hover não existe como no desktop.
+        - você resolveu isso criando .mobile-only (boa abordagem para landing pages animadas).
+  
+     4) melhoria de acessibilidade (recomendado):
+        - nav a:focus-visible { outline: 2px solid var(--blue-light); outline-offset: 4px; }
+        - e trocar href="#" por âncoras reais (ex.: href="#prices").
+  ========================================================= */

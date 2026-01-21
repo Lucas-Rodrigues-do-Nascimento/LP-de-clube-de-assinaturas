@@ -1,0 +1,228 @@
+footer {
+    /* Espaçamento de separação do footer em relação ao conteúdo anterior */
+    margin-top: 6.5rem;
+
+    /* Centraliza o footer horizontalmente (funciona bem quando há width/max-width definido no elemento) */
+    margin-inline: auto;
+
+    /* Background do rodapé com imagem:
+       - url(...) pega uma imagem relativa ao arquivo CSS atual
+       - no-repeat: não repete
+       - center/cover: centraliza e cobre toda a área (pode cortar bordas para manter proporção) */
+    background: url(../images/book-trace-background.png) no-repeat center/cover;
+
+    /* Padding vertical (top e bottom):
+       padding-block: <top> <bottom> */
+    padding-block: 10.625rem 6.375rem;
+
+    /* Como o footer está com display grid em algum lugar (provavelmente via classe .grid),
+       isso define o fluxo automático de itens em colunas (lado a lado) */
+    grid-auto-flow: column;
+
+    /* Espaçamento entre as colunas do grid */
+    gap: 2.5rem;
+
+    /* & representa o seletor atual (footer).
+       Então "& .left" vira "footer .left" */
+    & .left {
+        /* Limita largura do bloco esquerdo.
+         --max-width deve existir no :root (tokens) */
+        max-width: var(--max-width);
+
+        /* Em grid: alinha o item no espaço da célula */
+        justify-self: center;
+
+        /* Se .left também for grid/flex, isso centraliza seus itens (depende do display) */
+        justify-content: center;
+
+        /* Espaço entre elementos internos (logo + redes) */
+        gap: .75rem;
+
+        & img[src*="logo"] {
+            /* Seleciona imagens cujo src contenha "logo"
+           Boa para não depender de classe, mas:
+           - cuidado se existir outra imagem com "logo" no nome sem querer */
+            width: 16.5rem;
+        }
+
+        & .social-icons {
+            /* Força os ícones em linha.
+           (Só faz efeito se .social-icons estiver como flex) */
+            flex-direction: row;
+
+            /* Ocupa a largura toda do container */
+            width: 100%;
+
+            /* Linha separando logo e ícones */
+            border-top: 1px solid var(--shape-stroke);
+
+            /* Espaço entre a linha e os ícones */
+            padding-top: .75rem;
+
+            & a {
+                /* z-index só funciona se o elemento tiver position diferente de static,
+             e aqui você coloca position: relative (perfeito). */
+                z-index: 0;
+
+                /* Necessário para o ::after absoluto ficar “preso” ao <a> */
+                position: relative;
+
+                /* Faz o link virar um círculo clicável */
+                border-radius: 50%;
+
+                /* Área de clique (hit area) — ótimo para usabilidade no mobile */
+                width: 3rem;
+                height: 3rem;
+
+                /* Centraliza o ícone SVG dentro do círculo */
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                & svg {
+                    /* Normaliza tamanho do SVG (mesmo se o arquivo tiver viewBox diferente) */
+                    width: 24px;
+                    height: 24px;
+
+                    & path {
+                        /* Transição suave quando você muda o fill no hover */
+                        transition: fill 400ms ease;
+                    }
+                }
+
+                &::after {
+                    /* Pseudo-elemento usado como “fundo animado” do círculo */
+                    content: "";
+
+                    /* Faz o after virar um bloco absoluto cobrindo o link */
+                    position: absolute;
+
+                    /* z-index -1 coloca o after atrás do conteúdo do link (o SVG) */
+                    z-index: -1;
+
+                    /* width/height iguais ao elemento pai (o <a>) */
+                    width: inherit;
+                    height: inherit;
+
+                    /* Cor de fundo (token) */
+                    background-color: var(--shape-stroke);
+
+                    /* Posiciona no topo/esquerda do <a> */
+                    top: 0;
+                    left: 0;
+
+                    /* Herda o círculo */
+                    border-radius: inherit;
+
+                    /* scale: 0 esconde o fundo (escala zero).
+               Você está usando a propriedade "scale" do transform moderno.
+               Alternativa clássica: transform: scale(0). */
+                    scale: 0;
+
+                    /* Transição do scale (anima a “bolha” aparecendo) */
+                    transition: scale 200ms ease;
+                }
+
+                &:hover {
+
+                    /* No hover, você muda a cor do ícone (fill do path do svg) */
+                    & svg path {
+                        fill: #FFFFFF;
+                    }
+
+                    /* E faz o pseudo-elemento “crescer” (efeito botão) */
+                    &::after {
+                        /* scale: 100% funciona, mas o mais comum é scale: 1.
+                 Se estiver funcionando, ok — só saiba que "1" é o padrão mais usado. */
+                        scale: 100%;
+                    }
+                }
+            }
+        }
+    }
+
+    & .right {
+        /* Bloco direito (colunas de links) */
+        justify-self: center;
+
+        /* Divide em 2 colunas */
+        grid-template-columns: 1fr 1fr;
+
+        /* Centraliza o container */
+        margin-inline: auto;
+
+        & div:nth-child(2) {
+            /* Dá um “respiro” entre as duas colunas (Conteúdos x Ajuda) */
+            margin-left: 3.5rem;
+        }
+
+        & h4 {
+            /* Cor do título do grupo de links */
+            color: var(--text-body);
+
+            /* Usa token de tipografia (ex.: font: 600 1rem/...) */
+            font: var(--title-xs);
+
+            /* Espaço abaixo do título antes da lista */
+            margin-bottom: 1.25rem;
+        }
+
+        & ul {
+            /* Espaçamento entre itens da lista (funciona se ul estiver como grid/flex) */
+            gap: 1rem;
+
+            & li {
+                /* Estilo do link (ou do item) */
+                font: var(--link);
+
+                /* Cor padrão dos itens (azul claro) */
+                color: var(--blue-light);
+
+                /* Transição suave para o hover */
+                transition: color 400ms ease;
+
+                &:hover {
+                    /* No hover, muda para uma cor mais “neutra”/texto */
+                    color: var(--text-body);
+                }
+            }
+        }
+    }
+}
+
+/* RESPONSIVO (mobile) */
+@media (width <=500px) {
+    footer {
+        /* Mantém margin-top igual (poderia até reduzir no mobile, mas ok) */
+        margin-top: 6.5rem;
+
+        /* Menos padding vertical no mobile para não ficar “gigante” */
+        padding-block: 6rem 2rem;
+
+        /* No mobile, você empilha as áreas do footer (em vez de lado a lado) */
+        grid-auto-flow: row;
+
+        /* Espaço vertical entre blocos */
+        gap: 2.5rem;
+
+        & .left {
+            gap: .75rem;
+
+            & img[src*="logo"] {
+                /* Logo menor no mobile */
+                width: 10rem;
+
+                /* Centraliza dentro do grid */
+                justify-self: center;
+            }
+
+            & .social-icons {
+                /* Define largura fixa para o bloco de ícones (20rem ≈ 320px) */
+                width: 20rem;
+
+                /* Distribui os ícones ocupando o espaço inteiro */
+                justify-content: space-between;
+            }
+        }
+    }
+}
